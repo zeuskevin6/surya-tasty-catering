@@ -1,9 +1,7 @@
 import { useMenuSelection } from "../context/MenuSelectionContext.jsx";
-import { siteConfig, whatsappBase } from "../config/siteConfig.js";
+import { whatsappLink } from "../lib/whatsapp.js";
 
-const whatsappHref = `${whatsappBase}?text=${encodeURIComponent(
-  siteConfig.whatsappMessage
-)}`;
+const whatsappHref = whatsappLink();
 
 export default function FloatingWhatsApp() {
   const { totalCount } = useMenuSelection();
@@ -14,9 +12,13 @@ export default function FloatingWhatsApp() {
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Chat with us on WhatsApp"
-      className={`fixed right-4 z-50 flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-lg transition-all duration-300 hover:scale-105 hover:bg-[#1ebe5d] sm:right-6 ${
-        totalCount > 0 ? "bottom-28" : "bottom-5 sm:bottom-6"
-      }`}
+      style={{
+        bottom:
+          totalCount > 0
+            ? "calc(7.5rem + env(safe-area-inset-bottom))"
+            : "calc(1.25rem + env(safe-area-inset-bottom))",
+      }}
+      className="fixed right-4 z-50 flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-lg transition-all duration-300 hover:scale-105 hover:bg-[#1ebe5d] sm:right-6"
     >
       <span
         className="wa-pulse absolute inset-0 rounded-full bg-[#25D366]"

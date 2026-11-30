@@ -14,6 +14,14 @@ function formatLine(label, value) {
   return `*${label}:* ${value || "—"}`;
 }
 
+// Single source for every wa.me link so each one carries a pre-filled message.
+export function whatsappLink(message = siteConfig.whatsappMessage) {
+  const text = message && message.trim() ? message : siteConfig.whatsappMessage;
+  return `https://wa.me/${siteConfig.whatsappNumber}?text=${encodeURIComponent(
+    text
+  )}`;
+}
+
 // groupedItems: [{ category, items: [{ name }] }]
 export function buildMenuText({ eventDetails, groupedItems, totalCount }) {
   const lines = [];
@@ -47,8 +55,7 @@ export function buildMenuText({ eventDetails, groupedItems, totalCount }) {
 }
 
 export function buildWhatsAppLink(payload) {
-  const text = buildMenuText(payload);
-  return `https://wa.me/${siteConfig.whatsappNumber}?text=${encodeURIComponent(text)}`;
+  return whatsappLink(buildMenuText(payload));
 }
 
 export function getEventTypes() {

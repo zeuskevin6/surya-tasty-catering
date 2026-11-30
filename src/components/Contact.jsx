@@ -1,10 +1,11 @@
-import { Mail, Phone } from "lucide-react";
+import { Mail, MessageCircle, Phone } from "lucide-react";
 import {
   mailtoEmail,
   siteConfig,
   telPrimary,
   telSecondary,
 } from "../config/siteConfig.js";
+import { whatsappLink } from "../lib/whatsapp.js";
 import Reveal from "./Reveal.jsx";
 
 const CONTACT_CARDS = [
@@ -19,6 +20,13 @@ const CONTACT_CARDS = [
     label: "Secondary Phone",
     value: siteConfig.secondaryPhone,
     href: telSecondary,
+  },
+  {
+    icon: MessageCircle,
+    label: "WhatsApp",
+    value: siteConfig.primaryPhone,
+    href: whatsappLink(),
+    external: true,
   },
   {
     icon: Mail,
@@ -45,13 +53,15 @@ export default function Contact() {
           </p>
         </Reveal>
 
-        <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {CONTACT_CARDS.map((card, i) => {
             const Icon = card.icon;
             return (
               <Reveal key={card.label} delay={i * 0.06}>
                 <a
                   href={card.href}
+                  target={card.external ? "_blank" : undefined}
+                  rel={card.external ? "noopener noreferrer" : undefined}
                   className="flex h-full items-center gap-4 rounded-3xl border border-border bg-card p-6 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md"
                 >
                   <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-brand text-gold">

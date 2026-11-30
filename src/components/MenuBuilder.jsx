@@ -1,5 +1,12 @@
 import { useMemo, useState } from "react";
-import { ChevronsDownUp, ChevronsUpDown, Search } from "lucide-react";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import {
+  ArrowRight,
+  Check,
+  ChevronsDownUp,
+  ChevronsUpDown,
+  Search,
+} from "lucide-react";
 import { CATEGORY_TABS, MENU, QUICK_FILTERS } from "../data/menuData.js";
 import { useMenuSelection } from "../context/MenuSelectionContext.jsx";
 import SubcategoryGroup from "./SubcategoryGroup.jsx";
@@ -9,8 +16,115 @@ function groupKey(category, subcategory) {
   return `${category}::${subcategory}`;
 }
 
-export default function MenuBuilder() {
-  const { selectedIds, toggleDish } = useMenuSelection();
+const STEPS = [
+  { id: 1, label: "Browse" },
+  { id: 2, label: "Add" },
+  { id: 3, label: "Review" },
+  { id: 4, label: "Send" },
+];
+
+function MenuProgress({ totalCount, onOpenDrawer }) {
+  const reduce = useReducedMotion();
+  const activeStep = totalCount > 0 ? 3 : 2;
+
+  return (
+    <div className="mt-8 rounded-2xl border border-border bg-card p-4 shadow-sm sm:p-5">
+      <ol
+        className="flex items-center gap-1.5 sm:gap-3"
+        aria-label="Menu building steps"
+      >
+        {STEPS.map((step, i) => {
+          const done = step.id < activeStep;
+          const active = step.id === activeStep;
+          return (
+            <li
+              key={step.id}
+              className="flex min-w-0 flex-1 items-center gap-1.5 sm:gap-3"
+            >
+              <div className="flex items-center gap-1.5 sm:gap-2">
+                <span
+                  className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-[11px] font-bold ${
+                    done
+                      ? "bg-brand text-ivory"
+                      : active
+                        ? "bg-gold text-brand-dark ring-2 ring-gold/30"
+                        : "border border-border bg-ivory text-slate"
+                  }`}
+                >
+                  {done ? <Check className="h-3.5 w-3.5" /> : step.id}
+                </span>
+                <span
+                  aria-current={active ? "step" : undefined}
+                  className={`hidden text-[10px] font-bold uppercase tracking-[0.14em] sm:inline sm:text-[11px] ${
+                    active
+                      ? "text-brand"
+                      : done
+                        ? "text-brand/70"
+                        : "text-slate"
+                  }`}
+                >
+                  {step.label}
+                </span>
+              </div>
+              {i < STEPS.length - 1 && (
+                <span
+                  className={`h-px flex-1 ${
+                    done ? "bg-brand/40" : "bg-border"
+                  }`}
+                  aria-hidden="true"
+                />
+              )}
+            </li>
+          );
+        })}
+      </ol>
+
+      <AnimatePresence initial={false} mode="wait">
+        {totalCount > 0 ? (
+          <motion.div
+            key="ready"
+            initial={reduce ? false : { opacity: 0, y: -6 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={reduce ? undefined : { opacity: 0, y: -6 }}
+            transition={{ duration: 0.25 }}
+            className="mt-3 flex flex-col gap-2 border-t border-border pt-3 sm:flex-row sm:items-center sm:justify-between"
+          >
+            <p className="text-sm text-slate">
+              <span className="font-bold text-brand">
+                {totalCount} {totalCount === 1 ? "dish" : "dishes"}
+              </span>{" "}
+              added. Review your menu and send it whenever you&rsquo;re ready.
+            </p>
+            <button
+              type="button"
+              onClick={onOpenDrawer}
+              className="inline-flex h-11 shrink-0 items-center justify-center gap-1.5 rounded-full bg-brand px-4 text-sm font-bold text-ivory transition hover:bg-brand-dark active:scale-[0.98]"
+            >
+              Review &amp; Send
+              <ArrowRight className="h-4 w-4" />
+            </button>
+          </motion.div>
+        ) : (
+          <motion.p
+            key="empty"
+            initial={reduce ? false : { opacity: 0, y: -6 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={reduce ? undefined : { opacity: 0, y: -6 }}
+            transition={{ duration: 0.25 }}
+            className="mt-3 border-t border-border pt-3 text-sm text-slate"
+          >
+            Browse or search below, then tap{" "}
+            <span className="font-bold text-brand">Add</span> on each dish you
+            want.
+          </motion.p>
+        )}
+      </AnimatePresence>
+    </div>
+  );
+}
+
+export default function MenuBuilder({ onOpenDrawer }) {
+  const { selectedIds, toggleDish, totalCount } = useMenuSelection();
   const [query, setQuery] = useState("");
   const [activeCategory, setActiveCategory] = useState("All Items");
   const [activeFilter, setActiveFilter] = useState("all");
@@ -91,6 +205,8 @@ export default function MenuBuilder() {
           </p>
         </Reveal>
 
+        <MenuProgress totalCount={totalCount} onOpenDrawer={onOpenDrawer} />
+
         <div className="mt-10">
           <div className="relative">
             <Search className="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-slate" />
@@ -131,7 +247,7 @@ export default function MenuBuilder() {
                   key={filter.id}
                   type="button"
                   onClick={() => setActiveFilter(filter.id)}
-                  className={`h-10 shrink-0 rounded-full px-4 text-sm font-semibold transition-colors ${
+                  className={`h-11 shrink-0 rounded-full px-4 text-sm font-semibold transition-colors ${
                     active
                       ? "bg-gold text-brand-dark"
                       : "border border-border bg-card text-slate hover:text-brand"
@@ -160,7 +276,7 @@ export default function MenuBuilder() {
               <button
                 type="button"
                 onClick={allExpanded ? collapseAll : expandAll}
-                className="inline-flex h-10 items-center gap-2 rounded-full border border-border bg-card px-4 text-sm font-semibold text-brand transition-colors hover:bg-brand/5"
+                className="inline-flex h-11 items-center gap-2 rounded-full border border-border bg-card px-4 text-sm font-semibold text-brand transition-colors hover:bg-brand/5"
               >
                 {allExpanded ? (
                   <ChevronsDownUp className="h-4 w-4" />

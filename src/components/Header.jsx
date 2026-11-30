@@ -1,6 +1,7 @@
 import { useState } from "react";
-import { Menu, Phone, X } from "lucide-react";
+import { Menu, MessageCircle, Phone, X } from "lucide-react";
 import { siteConfig, telPrimary } from "../config/siteConfig.js";
+import { whatsappLink } from "../lib/whatsapp.js";
 
 const NAV_LINKS = [
   { label: "Specialties", href: "#specialties" },
@@ -24,7 +25,7 @@ export default function Header({ onOpenDrawer, count }) {
             <span className="block truncate font-display text-base font-bold text-brand sm:text-lg">
               {siteConfig.brandName}
             </span>
-            <span className="block text-[10px] uppercase tracking-[0.22em] text-slate">
+            <span className="block truncate text-[10px] uppercase tracking-[0.22em] text-slate">
               South Indian Caterer
             </span>
           </span>
@@ -46,7 +47,7 @@ export default function Header({ onOpenDrawer, count }) {
           <button
             type="button"
             onClick={onOpenDrawer}
-            className="inline-flex h-10 items-center gap-2 rounded-full bg-gold px-3.5 text-sm font-bold text-brand-dark transition hover:bg-gold-soft active:scale-[0.98] sm:px-4"
+            className="inline-flex h-11 items-center gap-2 rounded-full bg-gold px-3.5 text-sm font-bold text-brand-dark transition hover:bg-gold-soft active:scale-[0.98] sm:px-4"
           >
             <span className="hidden sm:inline">My Event Menu</span>
             <span className="sm:hidden">Menu</span>
@@ -57,16 +58,27 @@ export default function Header({ onOpenDrawer, count }) {
 
           <a
             href={telPrimary}
-            className="hidden h-10 items-center gap-2 rounded-full border border-brand/25 px-4 text-sm font-bold text-brand transition hover:bg-brand/5 active:scale-[0.98] sm:inline-flex"
+            className="hidden h-11 items-center gap-2 rounded-full border border-brand/25 px-4 text-sm font-bold text-brand transition hover:bg-brand/5 active:scale-[0.98] sm:inline-flex"
           >
             <Phone className="h-4 w-4" />
             Call Now
           </a>
 
+          <a
+            href={whatsappLink()}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Chat with us on WhatsApp"
+            className="hidden h-11 items-center gap-2 rounded-full border border-[#25D366]/40 px-4 text-sm font-bold text-[#128C4A] transition hover:bg-[#25D366]/10 active:scale-[0.98] lg:inline-flex"
+          >
+            <MessageCircle className="h-4 w-4" />
+            WhatsApp
+          </a>
+
           <button
             type="button"
             onClick={() => setMobileOpen((v) => !v)}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-border text-brand lg:hidden"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-border text-brand lg:hidden"
             aria-label="Toggle navigation menu"
             aria-expanded={mobileOpen}
           >
@@ -94,6 +106,16 @@ export default function Header({ onOpenDrawer, count }) {
             >
               <Phone className="h-4 w-4" />
               Call {siteConfig.primaryPhone}
+            </a>
+            <a
+              href={whatsappLink()}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => setMobileOpen(false)}
+              className="inline-flex items-center gap-2 rounded-lg px-3 py-3 text-sm font-bold text-[#128C4A]"
+            >
+              <MessageCircle className="h-4 w-4" />
+              Message on WhatsApp
             </a>
           </div>
         </nav>

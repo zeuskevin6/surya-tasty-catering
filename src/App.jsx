@@ -14,6 +14,7 @@ import Footer from "./components/Footer.jsx";
 import FloatingBottomBar from "./components/FloatingBottomBar.jsx";
 import FloatingWhatsApp from "./components/FloatingWhatsApp.jsx";
 import QuoteDrawer from "./components/QuoteDrawer.jsx";
+import PageLoader from "./components/PageLoader.jsx";
 
 function Site() {
   const { totalCount } = useMenuSelection();
@@ -24,6 +25,7 @@ function Site() {
 
   return (
     <div className="min-h-screen bg-ivory">
+      <PageLoader />
       <a
         href="#main"
         className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-gold focus:px-4 focus:py-2.5 focus:text-sm focus:font-bold focus:text-brand-dark"
@@ -34,7 +36,7 @@ function Site() {
       <main id="main" tabIndex={-1} className={totalCount > 0 ? "pb-24" : ""}>
         <Hero />
         <Specialties />
-        <MenuBuilder />
+        <MenuBuilder onOpenDrawer={openDrawer} />
         <EventGallery />
         <Founder />
         <Contact />

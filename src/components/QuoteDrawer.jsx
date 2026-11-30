@@ -101,7 +101,7 @@ export default function QuoteDrawer({ open, onClose }) {
               <button
                 type="button"
                 onClick={onClose}
-                className="flex h-10 w-10 items-center justify-center rounded-full border border-border text-slate transition-colors hover:text-brand"
+                className="flex h-11 w-11 items-center justify-center rounded-full border border-border text-slate transition-colors hover:text-brand"
                 aria-label="Close"
               >
                 <X className="h-5 w-5" />
@@ -160,7 +160,7 @@ export default function QuoteDrawer({ open, onClose }) {
                             <button
                               type="button"
                               onClick={() => removeDish(dish.id)}
-                              className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-slate transition-colors hover:bg-brand/5 hover:text-brand"
+                              className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-slate transition-colors hover:bg-brand/5 hover:text-brand"
                               aria-label={`Remove ${dish.name}`}
                             >
                               <X className="h-4 w-4" />
