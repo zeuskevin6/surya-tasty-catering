@@ -1,0 +1,74 @@
+import { Mail, Phone } from "lucide-react";
+import {
+  mailtoEmail,
+  siteConfig,
+  telPrimary,
+  telSecondary,
+} from "../config/siteConfig.js";
+
+const CONTACT_CARDS = [
+  {
+    icon: Phone,
+    label: "Primary Phone",
+    value: siteConfig.primaryPhone,
+    href: telPrimary,
+  },
+  {
+    icon: Phone,
+    label: "Secondary Phone",
+    value: siteConfig.secondaryPhone,
+    href: telSecondary,
+  },
+  {
+    icon: Mail,
+    label: "Email",
+    value: siteConfig.email,
+    href: mailtoEmail,
+  },
+];
+
+export default function Contact() {
+  return (
+    <section id="contact" className="bg-ivory">
+      <div className="mx-auto max-w-7xl px-4 py-20 sm:px-6 sm:py-24">
+        <div className="max-w-2xl">
+          <p className="text-xs font-bold uppercase tracking-[0.24em] text-gold">
+            Get in touch
+          </p>
+          <h2 className="mt-3 font-display text-3xl font-bold text-brand sm:text-4xl">
+            Plan Your Celebration
+          </h2>
+          <p className="mt-4 text-slate">
+            Reach out directly to discuss your event, menu and custom
+            requirements.
+          </p>
+        </div>
+
+        <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {CONTACT_CARDS.map((card) => {
+            const Icon = card.icon;
+            return (
+              <a
+                key={card.label}
+                href={card.href}
+                className="flex items-center gap-4 rounded-3xl border border-border bg-card p-6 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md"
+              >
+                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-brand text-gold">
+                  <Icon className="h-6 w-6" />
+                </span>
+                <span className="min-w-0">
+                  <span className="block text-xs font-semibold uppercase tracking-wider text-slate">
+                    {card.label}
+                  </span>
+                  <span className="mt-0.5 block break-all font-bold text-brand">
+                    {card.value}
+                  </span>
+                </span>
+              </a>
+            );
+          })}
+        </div>
+      </div>
+    </section>
+  );
+}
