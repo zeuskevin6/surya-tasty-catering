@@ -12,6 +12,7 @@ import Founder from "./components/Founder.jsx";
 import Contact from "./components/Contact.jsx";
 import Footer from "./components/Footer.jsx";
 import FloatingBottomBar from "./components/FloatingBottomBar.jsx";
+import FloatingWhatsApp from "./components/FloatingWhatsApp.jsx";
 import QuoteDrawer from "./components/QuoteDrawer.jsx";
 
 function Site() {
@@ -40,6 +41,7 @@ function Site() {
       </main>
       <Footer />
       <FloatingBottomBar onOpenDrawer={openDrawer} />
+      <FloatingWhatsApp />
       <QuoteDrawer open={drawerOpen} onClose={closeDrawer} />
     </div>
   );

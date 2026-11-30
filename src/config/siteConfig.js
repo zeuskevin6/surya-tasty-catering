@@ -11,6 +11,8 @@ export const siteConfig = {
   primaryPhone: "+91 99949 77825",
   secondaryPhone: "+91 81225 75551",
   whatsappNumber: "919994977825",
+  whatsappMessage:
+    "Hi Surya Tasty Catering! I'm planning an event and would love to discuss your catering menu. Could you please share more details?",
   email: "suryatastycatering@gmail.com",
   founderPhoto: "/assets/founder.jpg",
   eventPhotos: [

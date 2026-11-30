@@ -89,6 +89,22 @@ a {
   animation: kenburns 18s ease-out forwards;
 }
 
+@keyframes wa-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.5;
+  }
+  50% {
+    transform: scale(1.22);
+    opacity: 0;
+  }
+}
+
+.wa-pulse {
+  animation: wa-pulse 2.6s ease-out infinite;
+}
+
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }
@@ -121,6 +137,9 @@ a {
     animation: none;
   }
   .hero-kenburns {
+    animation: none;
+  }
+  .wa-pulse {
     animation: none;
   }
 }
