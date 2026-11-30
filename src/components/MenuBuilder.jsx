@@ -3,6 +3,7 @@ import { ChevronsDownUp, ChevronsUpDown, Search } from "lucide-react";
 import { CATEGORY_TABS, MENU, QUICK_FILTERS } from "../data/menuData.js";
 import { useMenuSelection } from "../context/MenuSelectionContext.jsx";
 import SubcategoryGroup from "./SubcategoryGroup.jsx";
+import Reveal from "./Reveal.jsx";
 
 function groupKey(category, subcategory) {
   return `${category}::${subcategory}`;
@@ -77,7 +78,7 @@ export default function MenuBuilder() {
   return (
     <section id="menu" className="bg-ivory">
       <div className="mx-auto max-w-7xl px-4 py-20 sm:px-6 sm:py-24">
-        <div className="max-w-2xl">
+        <Reveal className="max-w-2xl">
           <p className="text-xs font-bold uppercase tracking-[0.24em] text-gold">
             Browse the full menu
           </p>
@@ -88,7 +89,7 @@ export default function MenuBuilder() {
             Search across the entire menu, tap to add dishes, then send your
             exact selection straight to our WhatsApp.
           </p>
-        </div>
+        </Reveal>
 
         <div className="mt-10">
           <div className="relative">

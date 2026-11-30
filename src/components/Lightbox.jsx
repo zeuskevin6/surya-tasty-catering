@@ -1,6 +1,9 @@
 import { useEffect } from "react";
+import { motion } from "framer-motion";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import FallbackImage from "./FallbackImage.jsx";
+
+const EASE = [0.22, 1, 0.36, 1];
 
 export default function Lightbox({ photos, index, onClose, setIndex }) {
   const total = photos.length;
@@ -24,7 +27,13 @@ export default function Lightbox({ photos, index, onClose, setIndex }) {
   });
 
   return (
-    <div className="fixed inset-0 z-[70] flex items-center justify-center bg-black/90 p-4">
+    <motion.div
+      className="fixed inset-0 z-[70] flex items-center justify-center bg-black/90 p-4"
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      transition={{ duration: 0.2 }}
+    >
       <button
         type="button"
         onClick={onClose}
@@ -45,12 +54,20 @@ export default function Lightbox({ photos, index, onClose, setIndex }) {
         </button>
       )}
 
-      <FallbackImage
-        src={photos[index]}
-        alt={`Event photo ${index + 1}`}
-        label={`Event ${index + 1}`}
-        className="max-h-[80vh] w-auto max-w-full rounded-2xl object-contain"
-      />
+      <motion.div
+        key={index}
+        initial={{ opacity: 0, scale: 0.96 }}
+        animate={{ opacity: 1, scale: 1 }}
+        transition={{ duration: 0.3, ease: EASE }}
+        className="max-h-[80vh] max-w-full"
+      >
+        <FallbackImage
+          src={photos[index]}
+          alt={`Event photo ${index + 1}`}
+          label={`Event ${index + 1}`}
+          className="max-h-[80vh] w-auto max-w-full rounded-2xl object-contain"
+        />
+      </motion.div>
 
       {total > 1 && (
         <button
@@ -66,6 +83,6 @@ export default function Lightbox({ photos, index, onClose, setIndex }) {
       <div className="absolute bottom-5 left-1/2 -translate-x-1/2 rounded-full bg-white/10 px-4 py-1.5 text-sm text-ivory">
         {index + 1} / {total}
       </div>
-    </div>
+    </motion.div>
   );
 }

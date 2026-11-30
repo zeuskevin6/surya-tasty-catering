@@ -5,6 +5,7 @@ import {
   telPrimary,
   telSecondary,
 } from "../config/siteConfig.js";
+import Reveal from "./Reveal.jsx";
 
 const CONTACT_CARDS = [
   {
@@ -31,7 +32,7 @@ export default function Contact() {
   return (
     <section id="contact" className="bg-ivory">
       <div className="mx-auto max-w-7xl px-4 py-20 sm:px-6 sm:py-24">
-        <div className="max-w-2xl">
+        <Reveal className="max-w-2xl">
           <p className="text-xs font-bold uppercase tracking-[0.24em] text-gold">
             Get in touch
           </p>
@@ -42,29 +43,30 @@ export default function Contact() {
             Reach out directly to discuss your event, menu and custom
             requirements.
           </p>
-        </div>
+        </Reveal>
 
         <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {CONTACT_CARDS.map((card) => {
+          {CONTACT_CARDS.map((card, i) => {
             const Icon = card.icon;
             return (
-              <a
-                key={card.label}
-                href={card.href}
-                className="flex items-center gap-4 rounded-3xl border border-border bg-card p-6 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md"
-              >
-                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-brand text-gold">
-                  <Icon className="h-6 w-6" />
-                </span>
-                <span className="min-w-0">
-                  <span className="block text-xs font-semibold uppercase tracking-wider text-slate">
-                    {card.label}
+              <Reveal key={card.label} delay={i * 0.06}>
+                <a
+                  href={card.href}
+                  className="flex h-full items-center gap-4 rounded-3xl border border-border bg-card p-6 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md"
+                >
+                  <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-brand text-gold">
+                    <Icon className="h-6 w-6" />
                   </span>
-                  <span className="mt-0.5 block break-all font-bold text-brand">
-                    {card.value}
+                  <span className="min-w-0">
+                    <span className="block text-xs font-semibold uppercase tracking-wider text-slate">
+                      {card.label}
+                    </span>
+                    <span className="mt-0.5 block break-all font-bold text-brand">
+                      {card.value}
+                    </span>
                   </span>
-                </span>
-              </a>
+                </a>
+              </Reveal>
             );
           })}
         </div>

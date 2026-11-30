@@ -76,6 +76,19 @@ a {
   animation: hero-in 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
+@keyframes kenburns {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.08);
+  }
+}
+
+.hero-kenburns {
+  animation: kenburns 18s ease-out forwards;
+}
+
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }
@@ -105,6 +118,9 @@ a {
     animation: none;
   }
   .hero-in {
+    animation: none;
+  }
+  .hero-kenburns {
     animation: none;
   }
 }

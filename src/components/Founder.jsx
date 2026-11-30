@@ -1,13 +1,14 @@
 import { Phone } from "lucide-react";
 import { siteConfig, telPrimary } from "../config/siteConfig.js";
 import FallbackImage from "./FallbackImage.jsx";
+import Reveal from "./Reveal.jsx";
 
 export default function Founder() {
   return (
     <section id="founder" className="bg-card">
       <div className="mx-auto max-w-7xl px-4 py-20 sm:px-6 sm:py-24">
         <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
-          <div className="relative mx-auto w-full max-w-md">
+          <Reveal className="relative mx-auto w-full max-w-md">
             <div className="absolute -inset-3 rounded-[2rem] border border-gold/40" />
             <FallbackImage
               src={siteConfig.founderPhoto}
@@ -16,9 +17,9 @@ export default function Founder() {
               loading="lazy"
               className="aspect-[3/4] w-full rounded-[2rem] object-cover object-top shadow-xl"
             />
-          </div>
+          </Reveal>
 
-          <div>
+          <Reveal delay={0.1}>
             <p className="text-xs font-bold uppercase tracking-[0.24em] text-gold">
               Meet the founder
             </p>
@@ -48,12 +49,12 @@ export default function Founder() {
 
             <a
               href={telPrimary}
-              className="mt-8 inline-flex h-12 items-center justify-center gap-2 rounded-full bg-brand px-7 text-sm font-bold text-ivory transition-colors hover:bg-brand-dark"
+              className="mt-8 inline-flex h-12 items-center justify-center gap-2 rounded-full bg-brand px-7 text-sm font-bold text-ivory transition hover:bg-brand-dark active:scale-[0.98]"
             >
               <Phone className="h-4 w-4" />
               Call {siteConfig.founderName}
             </a>
-          </div>
+          </Reveal>
         </div>
       </div>
     </section>
