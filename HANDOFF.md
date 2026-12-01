@@ -12,7 +12,10 @@
 - Single-page marketing site for a South Indian wedding/event caterer.
 - 365-dish interactive menu: search, category tabs, quick filters, collapsible sub-categories, add/remove, localStorage persistence, WhatsApp quote builder in a slide-over drawer.
 - Sections: Header, Hero, Specialties, MenuBuilder, EventGallery (lightbox), Founder, Contact, Footer, FloatingBottomBar, FloatingWhatsApp.
-- Real photos bundled locally in `public/assets/` (founder.jpg, event-1..6.jpg, food-*.jpg, hero.jpg). Founder original = founderreal.png (unused).
+- Real photos bundled locally in `public/assets/` (founder.jpg, event-1..6.jpg, food-*.jpg, hero.jpg). Founder original = `assets-source/founderreal.png` (kept out of the build).
+- Premium redesign (2026): dark-green/gold cinematic theme, dark header, centered hero with gold shimmer + ornament, alternating light/dark section rhythm, shared `SectionHeading`/`OrnamentDivider`, `.btn-gold`/`.btn-ghost`, labelled WhatsApp pill.
+- Mobile-first pass: floating WhatsApp hides over the hero on phones, safe-area padding, 44px targets, no horizontal scroll at 320/375.
+- Images optimized for web (3.2MB → ~2.0MB); unused 2.4MB original moved out of `public/`.
 - Motion layer exists (framer-motion): hero entrance + Ken Burns, scroll reveals, card hovers, drawer/lightbox/floating-bar animations, reduced-motion support.
 - Owner details + WhatsApp number/message centralized in `src/config/siteConfig.js`.
 

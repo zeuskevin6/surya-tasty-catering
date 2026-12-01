@@ -11,6 +11,7 @@ import { CATEGORY_TABS, MENU, QUICK_FILTERS } from "../data/menuData.js";
 import { useMenuSelection } from "../context/MenuSelectionContext.jsx";
 import SubcategoryGroup from "./SubcategoryGroup.jsx";
 import Reveal from "./Reveal.jsx";
+import SectionHeading from "./SectionHeading.jsx";
 
 function groupKey(category, subcategory) {
   return `${category}::${subcategory}`;
@@ -192,17 +193,12 @@ export default function MenuBuilder({ onOpenDrawer }) {
   return (
     <section id="menu" className="bg-ivory">
       <div className="mx-auto max-w-7xl px-4 py-20 sm:px-6 sm:py-24">
-        <Reveal className="max-w-2xl">
-          <p className="text-xs font-bold uppercase tracking-[0.24em] text-gold">
-            Browse the full menu
-          </p>
-          <h2 className="mt-3 font-display text-3xl font-bold text-brand sm:text-4xl">
-            Build Your Event Menu
-          </h2>
-          <p className="mt-4 text-slate">
-            Search across the entire menu, tap to add dishes, then send your
-            exact selection straight to our WhatsApp.
-          </p>
+        <Reveal>
+          <SectionHeading
+            kicker="Browse the full menu"
+            title="Build Your Event Menu"
+            description="Search across all 365 dishes, tap to add, then send your exact selection straight to our WhatsApp."
+          />
         </Reveal>
 
         <MenuProgress totalCount={totalCount} onOpenDrawer={onOpenDrawer} />
@@ -215,7 +211,7 @@ export default function MenuBuilder({ onOpenDrawer }) {
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Search dishes — try Jigarthanda, Elaneer, or Chocolate Mysore Pak…"
-              className="h-12 w-full rounded-2xl border border-border bg-card pl-12 pr-4 text-base text-ink shadow-sm transition-colors placeholder:text-slate/70 focus:border-brand"
+              className="h-12 w-full rounded-2xl border border-border bg-card pl-12 pr-4 text-base text-ink shadow-[0_16px_40px_-32px_rgba(11,70,38,0.55)] transition-colors placeholder:text-slate/70 focus:border-gold focus:outline-none focus:ring-2 focus:ring-gold/25"
             />
           </div>
 

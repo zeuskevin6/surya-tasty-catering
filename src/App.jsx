@@ -33,7 +33,15 @@ function Site() {
         Skip to content
       </a>
       <Header onOpenDrawer={openDrawer} count={totalCount} />
-      <main id="main" tabIndex={-1} className={totalCount > 0 ? "pb-24" : ""}>
+      <main
+        id="main"
+        tabIndex={-1}
+        style={
+          totalCount > 0
+            ? { paddingBottom: "calc(6rem + env(safe-area-inset-bottom))" }
+            : undefined
+        }
+      >
         <Hero />
         <Specialties />
         <MenuBuilder onOpenDrawer={openDrawer} />

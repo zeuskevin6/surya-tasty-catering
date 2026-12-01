@@ -1,8 +1,9 @@
 import { useState } from "react";
-import { ChevronDown, MessageCircle, UtensilsCrossed } from "lucide-react";
+import { MessageCircle, UtensilsCrossed } from "lucide-react";
 import { motion, useReducedMotion } from "framer-motion";
 import { siteConfig } from "../config/siteConfig.js";
 import { whatsappLink } from "../lib/whatsapp.js";
+import OrnamentDivider from "./OrnamentDivider.jsx";
 
 const EASE = [0.22, 1, 0.36, 1];
 
@@ -16,28 +17,23 @@ export default function Hero() {
     ? undefined
     : {
         hidden: {},
-        show: { transition: { staggerChildren: 0.11, delayChildren: 0.08 } },
+        show: { transition: { staggerChildren: 0.1, delayChildren: 0.05 } },
       };
   const item = reduce
     ? undefined
     : {
-        hidden: { opacity: 0, y: 26 },
-        show: { opacity: 1, y: 0, transition: { duration: 0.75, ease: EASE } },
-      };
-  const rule = reduce
-    ? undefined
-    : {
-        hidden: { scaleX: 0, opacity: 0 },
+        hidden: { opacity: 0, y: 24, filter: "blur(6px)" },
         show: {
-          scaleX: 1,
           opacity: 1,
-          transition: { duration: 0.9, ease: EASE, delay: 0.35 },
+          y: 0,
+          filter: "blur(0px)",
+          transition: { duration: 0.8, ease: EASE },
         },
       };
 
   return (
-    <section id="home" className="relative isolate overflow-hidden">
-      <div className="absolute inset-0 -z-30 bg-gradient-to-br from-brand via-brand to-brand-dark" />
+    <section id="home" className="relative isolate overflow-hidden bg-brand-deep">
+      <div className="absolute inset-0 -z-30 bg-gradient-to-br from-brand via-brand to-brand-deep" />
       {!imgFailed && (
         <img
           src={siteConfig.heroImage}
@@ -48,66 +44,67 @@ export default function Hero() {
           className="hero-kenburns absolute inset-0 -z-20 h-full w-full object-cover"
         />
       )}
-      <div className="absolute inset-0 -z-20 bg-gradient-to-b from-brand/90 via-brand/75 to-brand-dark" />
-      <div className="absolute inset-0 -z-10 bg-[radial-gradient(120%_80%_at_15%_0%,rgba(212,175,55,0.28),transparent_55%)]" />
+      <div className="absolute inset-0 -z-20 bg-gradient-to-b from-brand/90 via-brand/80 to-brand-deep/95" />
+      <div className="absolute inset-0 -z-10 bg-[radial-gradient(115%_75%_at_50%_-10%,rgba(216,180,92,0.3),transparent_58%)]" />
+      <div className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_center,transparent_38%,rgba(4,32,26,0.72)_100%)]" />
       <div
-        className="gold-glow pointer-events-none absolute -left-24 top-1/3 -z-10 h-72 w-72 rounded-full bg-gold/25 blur-3xl"
+        className="gold-glow pointer-events-none absolute left-1/2 top-1/3 -z-10 h-80 w-80 -translate-x-1/2 rounded-full bg-gold/20 blur-3xl"
+        aria-hidden="true"
+      />
+      <div className="grain absolute inset-0 -z-10" aria-hidden="true" />
+
+      <div
+        className="pointer-events-none absolute inset-3 rounded-sm border border-gold/15 sm:inset-6"
         aria-hidden="true"
       />
 
       <motion.div
-        className="mx-auto flex min-h-[92svh] max-w-7xl flex-col justify-center px-4 py-24 sm:px-6"
+        className="relative mx-auto flex min-h-[90svh] max-w-4xl flex-col items-center justify-center px-5 pb-16 pt-16 text-center sm:px-6 sm:py-24"
         variants={container}
         initial={reduce ? false : "hidden"}
         animate={reduce ? undefined : "show"}
       >
-        <motion.span
-          variants={item}
-          className="mb-6 inline-flex w-fit max-w-full flex-wrap items-center gap-x-2 gap-y-1 rounded-full border border-gold/40 bg-brand-dark/40 px-3.5 py-1.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-gold-soft backdrop-blur sm:px-4 sm:text-xs sm:tracking-[0.18em]"
-        >
-          <span className="inline-flex items-center gap-1.5">
-            <span className="h-1.5 w-1.5 rounded-full bg-gold" />
-            Traditional &amp; Modern Event Catering
-          </span>
-          <span className="hidden text-gold/70 sm:inline">•</span>
-          <span className="text-gold-soft/90">Custom Menus Available</span>
-        </motion.span>
+        <motion.div variants={item} className="w-full">
+          <OrnamentDivider tone="dark" className="mb-6" />
+          <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-gold-soft sm:text-xs sm:tracking-[0.3em]">
+            South Indian Wedding &amp; Event Catering
+          </p>
+        </motion.div>
 
-        <h1 className="max-w-4xl font-display text-[2.15rem] font-bold leading-[1.07] text-ivory sm:text-5xl lg:text-6xl xl:text-[4.15rem]">
+        <h1 className="mt-5 font-display text-[2.05rem] font-bold leading-[1.06] text-ivory sm:mt-6 sm:text-6xl lg:text-[4.35rem]">
           <motion.span variants={item} className="block">
-            South Indian Feasts,
+            South Indian Feasts
           </motion.span>
           <motion.span variants={item} className="block">
-            <span className="text-shimmer italic">Crafted</span> for the
+            for the days you&rsquo;ll
           </motion.span>
           <motion.span variants={item} className="block">
-            Celebrations You&rsquo;ll Remember
+            <span className="text-shimmer italic">never forget</span>
           </motion.span>
         </h1>
 
-        <motion.div
-          variants={rule}
-          className="mt-7 h-px w-24 origin-left bg-gradient-to-r from-gold via-gold-soft to-transparent sm:w-32"
-          aria-hidden="true"
-        />
-
         <motion.p
           variants={item}
-          className="mt-6 max-w-2xl text-base leading-relaxed text-ivory/85 sm:text-lg"
+          className="mt-5 max-w-2xl text-[15px] leading-relaxed text-ivory/80 sm:mt-7 sm:text-lg"
         >
-          From 365 traditional Tamil dishes and ancient millet specialties to
-          festive biryani, tiffin varieties and live wedding counters, we curate
-          a complete menu for your celebration, with custom options available on
-          request.
+          <span className="sm:hidden">
+            365 dishes, live counters and custom menus, a complete celebration
+            meal plated with care.
+          </span>
+          <span className="hidden sm:inline">
+            365 traditional Tamil dishes, heritage millet specialties, festive
+            biryani and live wedding counters, a complete celebration menu
+            plated with care, and custom options available on request.
+          </span>
         </motion.p>
 
         <motion.div
           variants={item}
-          className="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center"
+          className="mt-8 flex w-full flex-col items-stretch justify-center gap-3 sm:mt-10 sm:w-auto sm:flex-row sm:items-center"
         >
           <a
             href="#menu"
-            className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-gold px-7 text-sm font-bold text-brand-dark shadow-lg shadow-gold/20 transition hover:-translate-y-0.5 hover:bg-gold-soft active:translate-y-0 active:scale-[0.98]"
+            className="btn-gold inline-flex h-12 items-center justify-center gap-2 rounded-full px-8 text-sm font-bold"
           >
             <UtensilsCrossed className="h-4 w-4" />
             Build Your Event Menu
@@ -116,7 +113,7 @@ export default function Hero() {
             href={whatsappLink()}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex h-12 items-center justify-center gap-2 rounded-full border border-ivory/40 px-7 text-sm font-bold text-ivory transition hover:-translate-y-0.5 hover:bg-ivory/10 active:translate-y-0 active:scale-[0.98]"
+            className="btn-ghost inline-flex h-12 items-center justify-center gap-2 rounded-full px-8 text-sm font-bold"
           >
             <MessageCircle className="h-4 w-4" />
             WhatsApp Us Directly
@@ -125,12 +122,15 @@ export default function Hero() {
 
         <motion.ul
           variants={item}
-          className="mt-10 flex flex-wrap items-center gap-x-3 gap-y-2 text-xs font-semibold uppercase tracking-[0.14em] text-ivory/70 sm:gap-x-4 sm:text-[13px]"
+          className="mt-8 flex flex-wrap items-center justify-center gap-x-3 gap-y-2 text-[11px] font-semibold uppercase tracking-[0.16em] text-ivory/65 sm:mt-10 sm:gap-x-5 sm:text-xs"
         >
           {VALUE_POINTS.map((point, i) => (
-            <li key={point} className="flex items-center gap-3">
+            <li key={point} className="flex items-center gap-3 sm:gap-5">
               {i > 0 && (
-                <span className="h-1 w-1 rounded-full bg-gold/70" aria-hidden="true" />
+                <span
+                  className="h-1 w-1 rotate-45 bg-gold/70"
+                  aria-hidden="true"
+                />
               )}
               <span>{point}</span>
             </li>
@@ -138,20 +138,21 @@ export default function Hero() {
         </motion.ul>
       </motion.div>
 
-      <div className="pointer-events-none absolute bottom-6 left-1/2 -translate-x-1/2">
-        <motion.a
-          href="#specialties"
-          aria-label="Scroll to specialties"
-          className="pointer-events-auto block text-ivory/70 transition-colors hover:text-ivory"
-          animate={reduce ? undefined : { y: [0, 8, 0] }}
-          transition={
-            reduce
-              ? undefined
-              : { duration: 1.8, repeat: Infinity, ease: "easeInOut" }
-          }
-        >
-          <ChevronDown className="h-7 w-7" />
-        </motion.a>
+      <div className="pointer-events-none absolute bottom-6 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-2 text-ivory/55 sm:flex">
+        <span className="text-[10px] font-semibold uppercase tracking-[0.3em]">
+          Scroll
+        </span>
+        <span className="relative block h-10 w-px overflow-hidden bg-ivory/20">
+          <motion.span
+            className="absolute inset-x-0 top-0 h-3 bg-gold"
+            animate={reduce ? undefined : { y: [-12, 40] }}
+            transition={
+              reduce
+                ? undefined
+                : { duration: 1.9, repeat: Infinity, ease: "easeInOut" }
+            }
+          />
+        </span>
       </div>
     </section>
   );

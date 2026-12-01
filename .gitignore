@@ -10,3 +10,5 @@ yarn-error.log*
 !.vscode/extensions.json
 .idea
 .commandcode/
+assets-source/
+heritage-catering-website/

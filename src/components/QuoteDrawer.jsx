@@ -284,7 +284,12 @@ export default function QuoteDrawer({ open, onClose }) {
               </div>
             </div>
 
-            <div className="border-t border-border px-5 py-4">
+            <div
+              className="border-t border-border px-5 pt-4"
+              style={{
+                paddingBottom: "calc(1rem + env(safe-area-inset-bottom))",
+              }}
+            >
               <button
                 type="button"
                 onClick={handleSend}
