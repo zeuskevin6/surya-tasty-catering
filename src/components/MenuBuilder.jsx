@@ -293,9 +293,9 @@ export default function MenuBuilder({ onOpenDrawer }) {
             </p>
           </div>
         ) : (
-          <div className="mt-6 space-y-6">
+          <div className="mt-6 space-y-6 lg:columns-2 lg:gap-x-5 lg:space-y-0">
             {visibleMenu.map((cat) => (
-              <div key={cat.category}>
+              <div key={cat.category} className="mb-6 break-inside-avoid">
                 {activeCategory === "All Items" && (
                   <h3 className="mb-3 font-display text-2xl font-bold text-brand">
                     {cat.category}

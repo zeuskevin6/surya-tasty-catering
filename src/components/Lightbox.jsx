@@ -1,4 +1,5 @@
 import { useEffect } from "react";
+import { createPortal } from "react-dom";
 import { motion } from "framer-motion";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import FallbackImage from "./FallbackImage.jsx";
@@ -26,7 +27,7 @@ export default function Lightbox({ photos, index, onClose, setIndex }) {
     };
   });
 
-  return (
+  return createPortal(
     <motion.div
       className="fixed inset-0 z-[70] flex items-center justify-center bg-black/90 p-4"
       initial={{ opacity: 0 }}
@@ -37,7 +38,7 @@ export default function Lightbox({ photos, index, onClose, setIndex }) {
       <button
         type="button"
         onClick={onClose}
-        className="absolute right-4 top-4 flex h-11 w-11 items-center justify-center rounded-full bg-white/10 text-ivory transition-colors hover:bg-white/20"
+        className="absolute right-4 top-4 z-10 flex h-11 w-11 items-center justify-center rounded-full bg-black/50 text-ivory ring-1 ring-white/20 backdrop-blur transition-colors hover:bg-black/70"
         aria-label="Close"
       >
         <X className="h-5 w-5" />
@@ -47,7 +48,7 @@ export default function Lightbox({ photos, index, onClose, setIndex }) {
         <button
           type="button"
           onClick={prev}
-          className="absolute left-2 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-white/10 text-ivory transition-colors hover:bg-white/20 sm:left-4"
+          className="absolute left-2 top-1/2 z-10 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-black/50 text-ivory ring-1 ring-white/20 backdrop-blur transition-colors hover:bg-black/70 sm:left-4"
           aria-label="Previous photo"
         >
           <ChevronLeft className="h-6 w-6" />
@@ -73,7 +74,7 @@ export default function Lightbox({ photos, index, onClose, setIndex }) {
         <button
           type="button"
           onClick={next}
-          className="absolute right-2 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-white/10 text-ivory transition-colors hover:bg-white/20 sm:right-4"
+          className="absolute right-2 top-1/2 z-10 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-black/50 text-ivory ring-1 ring-white/20 backdrop-blur transition-colors hover:bg-black/70 sm:right-4"
           aria-label="Next photo"
         >
           <ChevronRight className="h-6 w-6" />
@@ -83,6 +84,7 @@ export default function Lightbox({ photos, index, onClose, setIndex }) {
       <div className="absolute bottom-5 left-1/2 -translate-x-1/2 rounded-full bg-white/10 px-4 py-1.5 text-sm text-ivory">
         {index + 1} / {total}
       </div>
-    </motion.div>
+    </motion.div>,
+    document.body
   );
 }

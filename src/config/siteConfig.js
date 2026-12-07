@@ -1,6 +1,10 @@
 // Single source of truth for all owner details and placeholders.
 // Update this file and the whole site reflects the change.
 
+// Vite's base ("/" in dev, "./" in this build) keeps every asset working
+// whether the site is served from a domain root or a GitHub Pages sub-path.
+const asset = (file) => `${import.meta.env.BASE_URL}assets/${file}`;
+
 export const siteConfig = {
   brandName: "Surya Tasty Catering",
   shortBrand: "STC",
@@ -14,23 +18,17 @@ export const siteConfig = {
   whatsappMessage:
     "Hi Surya Tasty Catering! I'm planning an event and would love to discuss your catering menu. Could you please share more details?",
   email: "suryatastycatering@gmail.com",
-  founderPhoto: "/assets/founder.jpg",
-  eventPhotos: [
-    "/assets/event-1.jpg",
-    "/assets/event-2.jpg",
-    "/assets/event-3.jpg",
-    "/assets/event-4.jpg",
-    "/assets/event-5.jpg",
-    "/assets/event-6.jpg",
-  ],
+  founderPhoto: asset("founder.jpg"),
+  eventPhotos: Array.from({ length: 6 }, (_, i) => asset(`event-${i + 1}.jpg`)),
   // Food & event photography, stored locally in public/assets (permanent + fast).
-  heroImage: "/assets/hero.jpg",
+  heroImage: asset("hero.jpg"),
+  heroImageWebp: asset("hero.webp"),
   foodPhotos: {
-    thali: "/assets/hero.jpg",
-    idli: "/assets/food-idli.jpg",
-    sweets: "/assets/food-sweets.jpg",
-    dosa: "/assets/food-dosa.jpg",
-    spread: "/assets/food-spread.jpg",
+    thali: asset("hero.jpg"),
+    idli: asset("food-idli.jpg"),
+    sweets: asset("food-sweets.jpg"),
+    dosa: asset("food-dosa.jpg"),
+    spread: asset("food-spread.jpg"),
   },
 };
 

@@ -4,6 +4,7 @@ import { siteConfig, telPrimary } from "../config/siteConfig.js";
 import { whatsappLink } from "../lib/whatsapp.js";
 
 const NAV_LINKS = [
+  { label: "Signature", href: "#signature" },
   { label: "Specialties", href: "#specialties" },
   { label: "Full Menu", href: "#menu" },
   { label: "Our Events", href: "#events" },
@@ -14,12 +15,33 @@ const NAV_LINKS = [
 export default function Header({ onOpenDrawer, count }) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [activeId, setActiveId] = useState("home");
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  useEffect(() => {
+    const ids = ["home", ...NAV_LINKS.map((link) => link.href.slice(1))];
+    const sections = ids
+      .map((id) => document.getElementById(id))
+      .filter(Boolean);
+    if (!sections.length || !("IntersectionObserver" in window)) return undefined;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+        if (visible) setActiveId(visible.target.id);
+      },
+      { rootMargin: "-45% 0px -45% 0px", threshold: [0, 0.25, 0.6] }
+    );
+    sections.forEach((section) => observer.observe(section));
+    return () => observer.disconnect();
   }, []);
 
   return (
@@ -49,16 +71,24 @@ export default function Header({ onOpenDrawer, count }) {
           </span>
         </a>
 
-        <nav className="hidden items-center gap-7 lg:flex">
-          {NAV_LINKS.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              className="relative text-sm font-semibold text-ivory/70 transition-colors after:absolute after:-bottom-1.5 after:left-0 after:h-px after:w-full after:origin-left after:scale-x-0 after:bg-gold after:transition-transform after:duration-300 hover:text-ivory hover:after:scale-x-100"
-            >
-              {link.label}
-            </a>
-          ))}
+        <nav className="hidden shrink-0 items-center gap-4 lg:flex xl:gap-7">
+          {NAV_LINKS.map((link) => {
+            const active = `#${activeId}` === link.href;
+            return (
+              <a
+                key={link.href}
+                href={link.href}
+                aria-current={active ? "true" : undefined}
+                className={`relative whitespace-nowrap text-sm font-semibold transition-colors after:absolute after:-bottom-1.5 after:left-0 after:h-px after:w-full after:origin-left after:bg-gold after:transition-transform after:duration-300 hover:text-ivory hover:after:scale-x-100 ${
+                  active
+                    ? "text-ivory after:scale-x-100"
+                    : "text-ivory/70 after:scale-x-0"
+                }`}
+              >
+                {link.label}
+              </a>
+            );
+          })}
         </nav>
 
         <div className="flex items-center gap-2">
@@ -66,10 +96,10 @@ export default function Header({ onOpenDrawer, count }) {
             type="button"
             onClick={onOpenDrawer}
             aria-label={`Open my event menu, ${count} dishes selected`}
-            className="inline-flex h-11 items-center gap-2 rounded-full bg-gold px-3 text-sm font-bold text-brand-dark transition hover:bg-gold-soft active:scale-[0.98] sm:px-4"
+            className="inline-flex h-11 shrink-0 items-center gap-2 whitespace-nowrap rounded-full bg-gold px-3 text-sm font-bold text-brand-dark transition hover:bg-gold-soft active:scale-[0.98] sm:px-4"
           >
             <ShoppingBag className="h-4 w-4 sm:hidden" aria-hidden="true" />
-            <span className="hidden sm:inline">My Event Menu</span>
+            <span className="hidden whitespace-nowrap sm:inline">My Event Menu</span>
             <span className="flex h-5 min-w-5 items-center justify-center rounded-full bg-brand-dark px-1 text-[11px] tabular-nums text-ivory">
               {count}
             </span>
@@ -77,7 +107,7 @@ export default function Header({ onOpenDrawer, count }) {
 
           <a
             href={telPrimary}
-            className="hidden h-11 items-center gap-2 rounded-full border border-ivory/25 px-4 text-sm font-bold text-ivory/85 transition hover:bg-ivory/10 hover:text-ivory active:scale-[0.98] sm:inline-flex"
+            className="hidden h-11 shrink-0 items-center gap-2 whitespace-nowrap rounded-full border border-ivory/25 px-4 text-sm font-bold text-ivory/85 transition hover:bg-ivory/10 hover:text-ivory active:scale-[0.98] xl:inline-flex"
           >
             <Phone className="h-4 w-4" />
             Call Now
@@ -88,7 +118,7 @@ export default function Header({ onOpenDrawer, count }) {
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Chat with us on WhatsApp"
-            className="hidden h-11 items-center gap-2 rounded-full border border-ivory/20 px-4 text-sm font-bold text-ivory/85 transition hover:bg-[#25D366]/15 hover:text-ivory active:scale-[0.98] lg:inline-flex"
+            className="hidden h-11 shrink-0 items-center gap-2 whitespace-nowrap rounded-full border border-ivory/20 px-4 text-sm font-bold text-ivory/85 transition hover:bg-[#25D366]/15 hover:text-ivory active:scale-[0.98] xl:inline-flex"
           >
             <MessageCircle className="h-4 w-4 text-[#4ade80]" />
             WhatsApp

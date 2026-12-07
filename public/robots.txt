@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://zeuskevin6.github.io/surya-tasty-catering/sitemap.xml

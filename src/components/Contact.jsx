@@ -32,6 +32,7 @@ const CONTACT_CARDS = [
   {
     icon: Mail,
     label: "Email",
+    wrap: true,
     value: siteConfig.email,
     href: mailtoEmail,
   },
@@ -58,7 +59,7 @@ export default function Contact() {
           />
         </Reveal>
 
-        <div className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-[1fr_1fr_1fr_1.15fr]">
           {CONTACT_CARDS.map((card, i) => {
             const Icon = card.icon;
             return (
@@ -76,7 +77,11 @@ export default function Contact() {
                     <span className="block text-[11px] font-semibold uppercase tracking-[0.14em] text-gold-soft/80">
                       {card.label}
                     </span>
-                    <span className="mt-1 block break-words text-[13px] font-bold leading-snug text-ivory sm:text-sm">
+                    <span
+                      className={`mt-1 block text-[13px] font-bold leading-snug text-ivory ${
+                        card.wrap ? "break-all" : "break-words sm:text-sm"
+                      }`}
+                    >
                       {card.value}
                     </span>
                   </span>

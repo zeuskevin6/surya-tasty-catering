@@ -22,7 +22,7 @@
 html {
   scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%;
-  scroll-padding-top: 72px;
+  scroll-padding-top: 84px;
 }
 
 body {
@@ -148,6 +148,28 @@ a {
 
 .wa-pulse {
   animation: wa-pulse 2.6s ease-out infinite;
+}
+
+/* Image wrapper: <picture> must not create a layout box of its own. */
+.img-frame {
+  display: contents;
+}
+
+@keyframes marquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.marquee-track {
+  animation: marquee 46s linear infinite;
+}
+
+.marquee-track:hover {
+  animation-play-state: paused;
 }
 
 .no-scrollbar::-webkit-scrollbar {
@@ -276,6 +298,9 @@ a {
     animation: none;
   }
   .gold-glow {
+    animation: none;
+  }
+  .marquee-track {
     animation: none;
   }
   .btn-gold,

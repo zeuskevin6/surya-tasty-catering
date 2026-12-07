@@ -3,6 +3,8 @@ import { siteConfig, telPrimary } from "../config/siteConfig.js";
 import FallbackImage from "./FallbackImage.jsx";
 import Reveal from "./Reveal.jsx";
 import SectionHeading from "./SectionHeading.jsx";
+import Parallax from "./Parallax.jsx";
+import TiltCard from "./TiltCard.jsx";
 
 const isPlaceholder = (value) =>
   typeof value === "string" && value.includes("[");
@@ -21,7 +23,7 @@ export default function Founder() {
     <section id="founder" className="relative overflow-hidden bg-cream/70">
       <div className="mx-auto max-w-7xl px-4 py-20 sm:px-6 sm:py-28">
         <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
-          <Reveal className="relative mx-auto w-full max-w-md">
+          <Reveal className="relative mx-auto w-full max-w-md [perspective:1200px]">
             <div
               className="absolute -inset-3 rounded-[2rem] border border-gold/45"
               aria-hidden="true"
@@ -30,12 +32,37 @@ export default function Founder() {
               className="absolute -inset-6 -z-10 rounded-[2.5rem] bg-gold/5"
               aria-hidden="true"
             />
-            <FallbackImage
-              src={siteConfig.founderPhoto}
-              alt={`${founderName} — Founder`}
-              label="Founder"
-              loading="lazy"
-              className="aspect-[3/4] w-full rounded-[2rem] object-cover object-top shadow-[0_30px_70px_-30px_rgba(6,40,23,0.5)]"
+            <TiltCard max={5} className="overflow-hidden rounded-[2rem]">
+              <div className="relative aspect-[3/4] w-full overflow-hidden rounded-[2rem] shadow-[0_30px_70px_-30px_rgba(6,40,23,0.5)]">
+                <Parallax
+                  amount={44}
+                  scaleFrom={1.12}
+                  className="absolute inset-0"
+                >
+                  <FallbackImage
+                    src={siteConfig.founderPhoto}
+                    alt={`${founderName} — Founder`}
+                    label="Founder"
+                    loading="lazy"
+                    decoding="async"
+                    width={1000}
+                    height={1333}
+                    className="h-full w-full object-cover object-top"
+                  />
+                </Parallax>
+                <span
+                  className="pointer-events-none absolute inset-0 bg-gradient-to-t from-brand-deep/35 via-transparent to-transparent"
+                  aria-hidden="true"
+                />
+              </div>
+            </TiltCard>
+            <span
+              className="pointer-events-none absolute -left-1 -top-1 h-10 w-10 border-l border-t border-gold"
+              aria-hidden="true"
+            />
+            <span
+              className="pointer-events-none absolute -bottom-1 -right-1 h-10 w-10 border-b border-r border-gold"
+              aria-hidden="true"
             />
           </Reveal>
 
@@ -74,7 +101,7 @@ export default function Founder() {
               href={telPrimary}
               className="btn-gold mt-8 inline-flex h-12 items-center justify-center gap-2 rounded-full px-8 text-sm font-bold"
             >
-              <Phone className="h-4 w-4" />
+              <Phone className="h-4 w-4" aria-hidden="true" />
               {callLabel}
             </a>
           </Reveal>

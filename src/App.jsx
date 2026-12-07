@@ -5,6 +5,8 @@ import {
 } from "./context/MenuSelectionContext.jsx";
 import Header from "./components/Header.jsx";
 import Hero from "./components/Hero.jsx";
+import ThaliSection from "./components/ThaliSection.jsx";
+import DishMarquee from "./components/DishMarquee.jsx";
 import Specialties from "./components/Specialties.jsx";
 import MenuBuilder from "./components/MenuBuilder.jsx";
 import EventGallery from "./components/EventGallery.jsx";
@@ -15,6 +17,7 @@ import FloatingBottomBar from "./components/FloatingBottomBar.jsx";
 import FloatingWhatsApp from "./components/FloatingWhatsApp.jsx";
 import QuoteDrawer from "./components/QuoteDrawer.jsx";
 import PageLoader from "./components/PageLoader.jsx";
+import ScrollProgress from "./components/ScrollProgress.jsx";
 
 function Site() {
   const { totalCount } = useMenuSelection();
@@ -26,6 +29,7 @@ function Site() {
   return (
     <div className="min-h-screen bg-ivory">
       <PageLoader />
+      <ScrollProgress />
       <a
         href="#main"
         className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-gold focus:px-4 focus:py-2.5 focus:text-sm focus:font-bold focus:text-brand-dark"
@@ -43,6 +47,8 @@ function Site() {
         }
       >
         <Hero />
+        <ThaliSection />
+        <DishMarquee />
         <Specialties />
         <MenuBuilder onOpenDrawer={openDrawer} />
         <EventGallery />

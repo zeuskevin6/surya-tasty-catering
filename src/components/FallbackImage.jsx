@@ -1,10 +1,14 @@
 import { useState } from "react";
 
+const WEBP_PATTERN = /\.(jpe?g|png)$/i;
+
 export default function FallbackImage({
   src,
   alt = "",
   label = "Surya Tasty Catering",
   className = "",
+  width,
+  height,
   ...rest
 }) {
   const [failed, setFailed] = useState(false);
@@ -39,13 +43,20 @@ export default function FallbackImage({
     );
   }
 
+  const webp = WEBP_PATTERN.test(src) ? src.replace(WEBP_PATTERN, ".webp") : null;
+
   return (
-    <img
-      src={src}
-      alt={alt || label}
-      onError={() => setFailed(true)}
-      className={className}
-      {...rest}
-    />
+    <picture className="img-frame">
+      {webp && <source srcSet={webp} type="image/webp" />}
+      <img
+        src={src}
+        alt={alt || label}
+        width={width}
+        height={height}
+        onError={() => setFailed(true)}
+        className={className}
+        {...rest}
+      />
+    </picture>
   );
 }

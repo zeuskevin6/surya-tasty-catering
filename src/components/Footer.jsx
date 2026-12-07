@@ -4,6 +4,7 @@ import { whatsappLink } from "../lib/whatsapp.js";
 import OrnamentDivider from "./OrnamentDivider.jsx";
 
 const FOOTER_LINKS = [
+  { label: "Signature", href: "#signature" },
   { label: "Specialties", href: "#specialties" },
   { label: "Full Menu", href: "#menu" },
   { label: "Our Events", href: "#events" },

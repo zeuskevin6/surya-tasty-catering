@@ -1,6 +1,11 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { MessageCircle, UtensilsCrossed } from "lucide-react";
-import { motion, useReducedMotion } from "framer-motion";
+import {
+  motion,
+  useReducedMotion,
+  useScroll,
+  useTransform,
+} from "framer-motion";
 import { siteConfig } from "../config/siteConfig.js";
 import { whatsappLink } from "../lib/whatsapp.js";
 import OrnamentDivider from "./OrnamentDivider.jsx";
@@ -12,6 +17,16 @@ const VALUE_POINTS = ["365-dish menu", "Live counters", "Custom menus"];
 export default function Hero() {
   const [imgFailed, setImgFailed] = useState(false);
   const reduce = useReducedMotion();
+  const ref = useRef(null);
+
+  const { scrollYProgress } = useScroll({
+    target: ref,
+    offset: ["start start", "end start"],
+  });
+  const imageY = useTransform(scrollYProgress, [0, 1], ["0%", "9%"]);
+  const imageScale = useTransform(scrollYProgress, [0, 1], [1.04, 1.16]);
+  const contentY = useTransform(scrollYProgress, [0, 1], [0, -46]);
+  const contentOpacity = useTransform(scrollYProgress, [0, 0.75], [1, 0.1]);
 
   const container = reduce
     ? undefined
@@ -32,17 +47,31 @@ export default function Hero() {
       };
 
   return (
-    <section id="home" className="relative isolate overflow-hidden bg-brand-deep">
+    <section
+      ref={ref}
+      id="home"
+      className="relative isolate overflow-hidden bg-brand-deep"
+    >
       <div className="absolute inset-0 -z-30 bg-gradient-to-br from-brand via-brand to-brand-deep" />
       {!imgFailed && (
-        <img
-          src={siteConfig.heroImage}
-          alt="Authentic South Indian banana leaf feast"
-          onError={() => setImgFailed(true)}
-          fetchPriority="high"
-          decoding="async"
-          className="hero-kenburns absolute inset-0 -z-20 h-full w-full object-cover"
-        />
+        <motion.div
+          className="absolute inset-0 -z-20"
+          style={reduce ? undefined : { y: imageY, scale: imageScale }}
+        >
+          <picture>
+            <source srcSet={siteConfig.heroImageWebp} type="image/webp" />
+            <img
+              src={siteConfig.heroImage}
+              alt="Authentic South Indian banana leaf feast"
+              onError={() => setImgFailed(true)}
+              fetchPriority="high"
+              decoding="async"
+              width={1600}
+              height={1067}
+              className="h-full w-full object-cover"
+            />
+          </picture>
+        </motion.div>
       )}
       <div className="absolute inset-0 -z-20 bg-gradient-to-b from-brand/90 via-brand/80 to-brand-deep/95" />
       <div className="absolute inset-0 -z-10 bg-[radial-gradient(115%_75%_at_50%_-10%,rgba(216,180,92,0.3),transparent_58%)]" />
@@ -60,82 +89,87 @@ export default function Hero() {
 
       <motion.div
         className="relative mx-auto flex min-h-[90svh] max-w-4xl flex-col items-center justify-center px-5 pb-16 pt-16 text-center sm:px-6 sm:py-24"
-        variants={container}
-        initial={reduce ? false : "hidden"}
-        animate={reduce ? undefined : "show"}
+        style={reduce ? undefined : { y: contentY, opacity: contentOpacity }}
       >
-        <motion.div variants={item} className="w-full">
-          <OrnamentDivider tone="dark" className="mb-6" />
-          <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-gold-soft sm:text-xs sm:tracking-[0.3em]">
-            South Indian Wedding &amp; Event Catering
-          </p>
-        </motion.div>
-
-        <h1 className="mt-5 font-display text-[2.05rem] font-bold leading-[1.06] text-ivory sm:mt-6 sm:text-6xl lg:text-[4.35rem]">
-          <motion.span variants={item} className="block">
-            South Indian Feasts
-          </motion.span>
-          <motion.span variants={item} className="block">
-            for the days you&rsquo;ll
-          </motion.span>
-          <motion.span variants={item} className="block">
-            <span className="text-shimmer italic">never forget</span>
-          </motion.span>
-        </h1>
-
-        <motion.p
-          variants={item}
-          className="mt-5 max-w-2xl text-[15px] leading-relaxed text-ivory/80 sm:mt-7 sm:text-lg"
-        >
-          <span className="sm:hidden">
-            365 dishes, live counters and custom menus, a complete celebration
-            meal plated with care.
-          </span>
-          <span className="hidden sm:inline">
-            365 traditional Tamil dishes, heritage millet specialties, festive
-            biryani and live wedding counters, a complete celebration menu
-            plated with care, and custom options available on request.
-          </span>
-        </motion.p>
-
         <motion.div
-          variants={item}
-          className="mt-8 flex w-full flex-col items-stretch justify-center gap-3 sm:mt-10 sm:w-auto sm:flex-row sm:items-center"
+          className="flex w-full flex-col items-center"
+          variants={container}
+          initial={reduce ? false : "hidden"}
+          animate={reduce ? undefined : "show"}
         >
-          <a
-            href="#menu"
-            className="btn-gold inline-flex h-12 items-center justify-center gap-2 rounded-full px-8 text-sm font-bold"
-          >
-            <UtensilsCrossed className="h-4 w-4" />
-            Build Your Event Menu
-          </a>
-          <a
-            href={whatsappLink()}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="btn-ghost inline-flex h-12 items-center justify-center gap-2 rounded-full px-8 text-sm font-bold"
-          >
-            <MessageCircle className="h-4 w-4" />
-            WhatsApp Us Directly
-          </a>
-        </motion.div>
+          <motion.div variants={item} className="w-full">
+            <OrnamentDivider tone="dark" className="mb-6" />
+            <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-gold-soft sm:text-xs sm:tracking-[0.3em]">
+              South Indian Wedding &amp; Event Catering
+            </p>
+          </motion.div>
 
-        <motion.ul
-          variants={item}
-          className="mt-8 flex flex-wrap items-center justify-center gap-x-3 gap-y-2 text-[11px] font-semibold uppercase tracking-[0.16em] text-ivory/65 sm:mt-10 sm:gap-x-5 sm:text-xs"
-        >
-          {VALUE_POINTS.map((point, i) => (
-            <li key={point} className="flex items-center gap-3 sm:gap-5">
-              {i > 0 && (
-                <span
-                  className="h-1 w-1 rotate-45 bg-gold/70"
-                  aria-hidden="true"
-                />
-              )}
-              <span>{point}</span>
-            </li>
-          ))}
-        </motion.ul>
+          <h1 className="mt-5 font-display text-[2.05rem] font-bold leading-[1.06] text-ivory sm:mt-6 sm:text-6xl lg:text-[4.35rem]">
+            <motion.span variants={item} className="block">
+              South Indian Feasts
+            </motion.span>
+            <motion.span variants={item} className="block">
+              for the days you&rsquo;ll
+            </motion.span>
+            <motion.span variants={item} className="block">
+              <span className="text-shimmer italic">never forget</span>
+            </motion.span>
+          </h1>
+
+          <motion.p
+            variants={item}
+            className="mt-5 max-w-2xl text-[15px] leading-relaxed text-ivory/80 sm:mt-7 sm:text-lg"
+          >
+            <span className="sm:hidden">
+              365 dishes, live counters and custom menus, a complete celebration
+              meal plated with care.
+            </span>
+            <span className="hidden sm:inline">
+              365 traditional Tamil dishes, heritage millet specialties, festive
+              biryani and live wedding counters, a complete celebration menu
+              plated with care, and custom options available on request.
+            </span>
+          </motion.p>
+
+          <motion.div
+            variants={item}
+            className="mt-8 flex w-full flex-col items-stretch justify-center gap-3 sm:mt-10 sm:w-auto sm:flex-row sm:items-center"
+          >
+            <a
+              href="#menu"
+              className="btn-gold inline-flex h-12 items-center justify-center gap-2 rounded-full px-8 text-sm font-bold"
+            >
+              <UtensilsCrossed className="h-4 w-4" aria-hidden="true" />
+              Build Your Event Menu
+            </a>
+            <a
+              href={whatsappLink()}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-ghost inline-flex h-12 items-center justify-center gap-2 rounded-full px-8 text-sm font-bold"
+            >
+              <MessageCircle className="h-4 w-4" aria-hidden="true" />
+              WhatsApp Us Directly
+            </a>
+          </motion.div>
+
+          <motion.ul
+            variants={item}
+            className="mt-8 flex flex-wrap items-center justify-center gap-x-3 gap-y-2 text-[11px] font-semibold uppercase tracking-[0.16em] text-ivory/65 sm:mt-10 sm:gap-x-5 sm:text-xs"
+          >
+            {VALUE_POINTS.map((point, i) => (
+              <li key={point} className="flex items-center gap-3 sm:gap-5">
+                {i > 0 && (
+                  <span
+                    className="h-1 w-1 rotate-45 bg-gold/70"
+                    aria-hidden="true"
+                  />
+                )}
+                <span>{point}</span>
+              </li>
+            ))}
+          </motion.ul>
+        </motion.div>
       </motion.div>
 
       <div className="pointer-events-none absolute bottom-6 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-2 text-ivory/55 sm:flex">
