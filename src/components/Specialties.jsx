@@ -100,6 +100,7 @@ export default function Specialties() {
                       decoding="async"
                       width={1000}
                       height={750}
+                      sizes="(min-width: 1024px) 22vw, (min-width: 640px) 45vw, 92vw"
                       className="h-full w-full object-cover transition-transform duration-[900ms] ease-out group-hover:scale-[1.08]"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-brand-deep/85 via-brand-deep/15 to-transparent" />

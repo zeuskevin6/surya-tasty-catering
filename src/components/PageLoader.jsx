@@ -30,7 +30,7 @@ export default function PageLoader() {
         }
         setVisible(false);
       },
-      reduce ? 450 : 1250
+      reduce ? 320 : 620
     );
 
     return () => {
@@ -49,7 +49,7 @@ export default function PageLoader() {
           className="fixed inset-0 z-[90] flex flex-col items-center justify-center bg-brand-dark"
           initial={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          transition={{ duration: reduce ? 0.2 : 0.55, ease: EASE }}
+          transition={{ duration: reduce ? 0.15 : 0.4, ease: EASE }}
         >
           <p className="sr-only">Loading {siteConfig.brandName}</p>
 
@@ -82,7 +82,7 @@ export default function PageLoader() {
               initial={{ scaleX: 0 }}
               animate={{ scaleX: 1 }}
               transition={{
-                duration: reduce ? 0.35 : 1.25,
+                duration: reduce ? 0.3 : 0.62,
                 ease: EASE,
               }}
             />

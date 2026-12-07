@@ -57,7 +57,7 @@ export default function Header({ onOpenDrawer, count }) {
         aria-hidden="true"
       />
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
-        <a href="#home" className="flex min-w-0 items-center gap-2 sm:gap-2.5">
+        <a href="#home" className="flex min-h-11 min-w-0 items-center gap-2 sm:gap-2.5">
           <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-brand-dark font-display text-sm font-bold text-gold ring-1 ring-gold/50 sm:h-10 sm:w-10">
             {siteConfig.shortBrand}
           </span>

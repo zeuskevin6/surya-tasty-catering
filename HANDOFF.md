@@ -20,6 +20,9 @@
   FloatingWhatsApp, QuoteDrawer, PageLoader, ScrollProgress.
 - Premium dark-green/gold theme, alternating light/dark rhythm, `SectionHeading`,
   `OrnamentDivider`, `.btn-gold`/`.btn-ghost`.
+- Mobile layer: fixed Call / WhatsApp / Menu dock (safe-area aware), sticky menu
+  category bar, deferred search input, responsive WebP `srcset`, self-hosted
+  variable fonts and 44px tap targets.
 - Motion layer: framer-motion reveals, hero entrance, scroll-linked hero parallax,
   top scroll-progress bar, animated stat counters, dish-name marquee, pointer
   tilt (`TiltCard`, pointer-fine only), media parallax (`Parallax`),
@@ -44,24 +47,26 @@
 - `src/components/three/ThaliScene.jsx` — the 3D scene (primitives only, no model files).
 - `src/index.css` — theme tokens, keyframes (marquee, shimmer, glow), utilities.
 
-## Open items (need the owner, do not invent)
-1. `siteConfig.founderName`, `serviceRegion`, `yearsOfExperience` are still
-   `[PLACEHOLDER]`; the Founder section intentionally hides them until filled.
-2. Founder photo is a casual snapshot (car + number plate visible) — replace
-   `public/assets/founder.jpg` + `founder.webp` with a proper portrait.
-3. No street address, prices, reviews or awards anywhere — keep it that way
-   unless the owner supplies real ones.
+## Owner details (confirmed)
+- Founder: **C.K. Buvaneshraj** · Kitchen & office: 25A, Kavetti Naidu Layout,
+  1st Street, Udayampalayam Main Road, Sowripalayam, Coimbatore 641 028.
+- Phone / WhatsApp / email: +91 81225 75551 · puvanesrajpuvanesvar@gmail.com.
+- `yearsOfExperience` is still unset; the Founder section hides that badge until
+  the owner supplies a number.
+- Photos are the owner's real files in `public/assets/` — do not remove them.
+- No prices, ratings, reviews or awards anywhere — keep it that way unless the
+  owner supplies real ones.
 
 ## Hard constraints (do not violate)
 - NO "100% Pure Veg" / "Pure Vegetarian" wording anywhere.
 - Keep all 365 dishes verbatim; no truncation.
 - No fake reviews / ratings / addresses / awards / prices.
 - Founder + event photos are the owner's real files in `public/assets/`; replace by name.
-- WhatsApp `919994977825`; every WhatsApp link pre-fills the message.
+- WhatsApp `918122575551`; every WhatsApp link pre-fills the message.
 
 ## Verify before finishing
 1. `npm run build` passes.
-2. Every WhatsApp link opens `wa.me/919994977825?text=<message>`.
+2. Every WhatsApp link opens `wa.me/918122575551?text=<message>`.
 3. 375px and 320px: no horizontal scroll, clean tap targets, nothing overlapping.
 4. Loader appears once, site renders after it.
 5. 3D canvas renders on desktop and is absent under `prefers-reduced-motion`.

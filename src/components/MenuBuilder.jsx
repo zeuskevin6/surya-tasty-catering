@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useDeferredValue, useMemo, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import {
   ArrowRight,
@@ -131,7 +131,8 @@ export default function MenuBuilder({ onOpenDrawer }) {
   const [activeFilter, setActiveFilter] = useState("all");
   const [expanded, setExpanded] = useState(() => new Set());
 
-  const normalizedQuery = query.trim().toLowerCase();
+  const deferredQuery = useDeferredValue(query);
+  const normalizedQuery = deferredQuery.trim().toLowerCase();
   const isFiltering = normalizedQuery !== "" || activeFilter !== "all";
 
   const visibleMenu = useMemo(() => {
@@ -210,12 +211,12 @@ export default function MenuBuilder({ onOpenDrawer }) {
               type="search"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="Search dishes — try Jigarthanda, Elaneer, or Chocolate Mysore Pak…"
+              placeholder="Search 365 dishes…"
               className="h-12 w-full rounded-2xl border border-border bg-card pl-12 pr-4 text-base text-ink shadow-[0_16px_40px_-32px_rgba(11,70,38,0.55)] transition-colors placeholder:text-slate/70 focus:border-gold focus:outline-none focus:ring-2 focus:ring-gold/25"
             />
           </div>
 
-          <div className="no-scrollbar mt-4 flex gap-2 overflow-x-auto pb-1">
+          <div className="no-scrollbar mt-4 hidden gap-2 overflow-x-auto pb-1 md:flex">
             {CATEGORY_TABS.map((tab) => {
               const active = activeCategory === tab;
               return (
@@ -272,7 +273,7 @@ export default function MenuBuilder({ onOpenDrawer }) {
               <button
                 type="button"
                 onClick={allExpanded ? collapseAll : expandAll}
-                className="inline-flex h-11 items-center gap-2 rounded-full border border-border bg-card px-4 text-sm font-semibold text-brand transition-colors hover:bg-brand/5"
+                className="hidden h-11 items-center gap-2 rounded-full border border-border bg-card px-4 text-sm font-semibold text-brand transition-colors hover:bg-brand/5 md:inline-flex"
               >
                 {allExpanded ? (
                   <ChevronsDownUp className="h-4 w-4" />
@@ -283,6 +284,36 @@ export default function MenuBuilder({ onOpenDrawer }) {
               </button>
             )}
           </div>
+        </div>
+
+        <div className="sticky top-[68px] z-30 -mx-4 mt-4 flex items-center gap-2 border-y border-border bg-ivory/95 px-4 py-2 backdrop-blur md:hidden">
+          <label htmlFor="mobile-category" className="sr-only">
+            Choose a menu category
+          </label>
+          <select
+            id="mobile-category"
+            value={activeCategory}
+            onChange={(e) => setActiveCategory(e.target.value)}
+            className="h-11 min-w-0 flex-1 rounded-xl border border-border bg-card px-3 text-sm font-semibold text-brand"
+          >
+            {CATEGORY_TABS.map((tab) => (
+              <option key={tab} value={tab}>
+                {tab}
+              </option>
+            ))}
+          </select>
+          <button
+            type="button"
+            onClick={allExpanded ? collapseAll : expandAll}
+            className="inline-flex h-11 shrink-0 items-center gap-1.5 rounded-xl border border-border bg-card px-3 text-sm font-semibold text-brand"
+          >
+            {allExpanded ? (
+              <ChevronsDownUp className="h-4 w-4" aria-hidden="true" />
+            ) : (
+              <ChevronsUpDown className="h-4 w-4" aria-hidden="true" />
+            )}
+            {allExpanded ? "Collapse" : "Expand"}
+          </button>
         </div>
 
         {totalVisible === 0 ? (

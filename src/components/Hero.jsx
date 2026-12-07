@@ -59,7 +59,11 @@ export default function Hero() {
           style={reduce ? undefined : { y: imageY, scale: imageScale }}
         >
           <picture>
-            <source srcSet={siteConfig.heroImageWebp} type="image/webp" />
+            <source
+              srcSet={`${siteConfig.heroImageSmall} 800w, ${siteConfig.heroImageMedium} 1200w, ${siteConfig.heroImageWebp} 1600w`}
+              sizes="100vw"
+              type="image/webp"
+            />
             <img
               src={siteConfig.heroImage}
               alt="Authentic South Indian banana leaf feast"
@@ -88,7 +92,7 @@ export default function Hero() {
       />
 
       <motion.div
-        className="relative mx-auto flex min-h-[90svh] max-w-4xl flex-col items-center justify-center px-5 pb-16 pt-16 text-center sm:px-6 sm:py-24"
+        className="relative mx-auto flex min-h-[82svh] max-w-4xl flex-col items-center justify-center px-5 pb-14 pt-14 text-center sm:min-h-[90svh] sm:px-6 sm:py-24"
         style={reduce ? undefined : { y: contentY, opacity: contentOpacity }}
       >
         <motion.div
@@ -155,13 +159,13 @@ export default function Hero() {
 
           <motion.ul
             variants={item}
-            className="mt-8 flex flex-wrap items-center justify-center gap-x-3 gap-y-2 text-[11px] font-semibold uppercase tracking-[0.16em] text-ivory/65 sm:mt-10 sm:gap-x-5 sm:text-xs"
+            className="mt-8 flex flex-wrap items-center justify-center gap-x-2 gap-y-1.5 text-[10px] font-semibold uppercase tracking-[0.1em] text-ivory/65 sm:mt-10 sm:gap-x-5 sm:text-xs sm:tracking-[0.16em]"
           >
             {VALUE_POINTS.map((point, i) => (
-              <li key={point} className="flex items-center gap-3 sm:gap-5">
+              <li key={point} className="flex items-center gap-2 sm:gap-5">
                 {i > 0 && (
                   <span
-                    className="h-1 w-1 rotate-45 bg-gold/70"
+                    className="h-0.5 w-0.5 rotate-45 bg-gold/70 sm:h-1 sm:w-1"
                     aria-hidden="true"
                   />
                 )}

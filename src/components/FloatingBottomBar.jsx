@@ -13,7 +13,7 @@ export default function FloatingBottomBar({ onOpenDrawer }) {
           animate={{ y: 0, opacity: 1 }}
           exit={{ y: 90, opacity: 0 }}
           transition={{ type: "spring", stiffness: 320, damping: 30 }}
-          className="fixed inset-x-0 bottom-0 z-40 px-4 pt-2 sm:px-6"
+          className="fixed inset-x-0 bottom-0 z-40 hidden px-4 pt-2 lg:block sm:px-6"
           style={{ paddingBottom: "calc(1rem + env(safe-area-inset-bottom))" }}
         >
           <div className="mx-auto flex max-w-2xl items-center justify-between gap-3 rounded-2xl bg-brand px-4 py-3 shadow-2xl ring-1 ring-gold/40 sm:px-5">

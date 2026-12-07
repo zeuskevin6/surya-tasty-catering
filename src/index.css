@@ -14,9 +14,9 @@
   --color-ink: #152019;
   --color-slate: #4b5a50;
 
-  --font-display: "Playfair Display", Georgia, "Times New Roman", serif;
-  --font-body: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
-  --font-tamil: "Noto Sans Tamil", ui-sans-serif, sans-serif;
+  --font-display: "Playfair Display Variable", "Playfair Display", Georgia, serif;
+  --font-body: "Plus Jakarta Sans Variable", "Plus Jakarta Sans", ui-sans-serif,
+    system-ui, sans-serif;
 }
 
 html {
@@ -33,6 +33,14 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: hidden;
+}
+
+/* `clip` does not create a scroll container, so sticky children (the mobile
+   menu bar) keep working. `hidden` above is the fallback for older engines. */
+@supports (overflow-x: clip) {
+  body {
+    overflow-x: clip;
+  }
 }
 
 ::selection {

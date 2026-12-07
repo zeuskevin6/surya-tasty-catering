@@ -15,6 +15,7 @@ import Contact from "./components/Contact.jsx";
 import Footer from "./components/Footer.jsx";
 import FloatingBottomBar from "./components/FloatingBottomBar.jsx";
 import FloatingWhatsApp from "./components/FloatingWhatsApp.jsx";
+import MobileDock from "./components/MobileDock.jsx";
 import QuoteDrawer from "./components/QuoteDrawer.jsx";
 import PageLoader from "./components/PageLoader.jsx";
 import ScrollProgress from "./components/ScrollProgress.jsx";
@@ -37,15 +38,7 @@ function Site() {
         Skip to content
       </a>
       <Header onOpenDrawer={openDrawer} count={totalCount} />
-      <main
-        id="main"
-        tabIndex={-1}
-        style={
-          totalCount > 0
-            ? { paddingBottom: "calc(6rem + env(safe-area-inset-bottom))" }
-            : undefined
-        }
-      >
+      <main id="main" tabIndex={-1}>
         <Hero />
         <ThaliSection />
         <DishMarquee />
@@ -58,6 +51,7 @@ function Site() {
       <Footer />
       <FloatingBottomBar onOpenDrawer={openDrawer} />
       <FloatingWhatsApp />
+      <MobileDock onOpenDrawer={openDrawer} />
       <QuoteDrawer open={drawerOpen} onClose={closeDrawer} />
     </div>
   );

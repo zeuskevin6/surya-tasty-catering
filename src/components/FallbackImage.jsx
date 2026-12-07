@@ -1,6 +1,6 @@
 import { useState } from "react";
 
-const WEBP_PATTERN = /\.(jpe?g|png)$/i;
+const JPEG_PATTERN = /\.(jpe?g)$/i;
 
 export default function FallbackImage({
   src,
@@ -9,6 +9,7 @@ export default function FallbackImage({
   className = "",
   width,
   height,
+  sizes,
   ...rest
 }) {
   const [failed, setFailed] = useState(false);
@@ -43,11 +44,17 @@ export default function FallbackImage({
     );
   }
 
-  const webp = WEBP_PATTERN.test(src) ? src.replace(WEBP_PATTERN, ".webp") : null;
+  const isJpeg = JPEG_PATTERN.test(src);
+  const base = isJpeg ? src.replace(JPEG_PATTERN, "") : null;
+  // A small WebP sibling keeps phones on a 600px download; the full-size
+  // WebP covers desktop, and the JPEG stays as the universal fallback.
+  const srcSet = base
+    ? `${base}-600.webp 600w${width ? `, ${base}.webp ${width}w` : ""}`
+    : undefined;
 
   return (
     <picture className="img-frame">
-      {webp && <source srcSet={webp} type="image/webp" />}
+      {srcSet && <source srcSet={srcSet} sizes={sizes} type="image/webp" />}
       <img
         src={src}
         alt={alt || label}

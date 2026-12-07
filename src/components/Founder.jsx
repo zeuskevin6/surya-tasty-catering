@@ -1,5 +1,9 @@
-import { Phone } from "lucide-react";
-import { siteConfig, telPrimary } from "../config/siteConfig.js";
+import { MapPin, Phone } from "lucide-react";
+import {
+  addressLines,
+  siteConfig,
+  telPrimary,
+} from "../config/siteConfig.js";
 import FallbackImage from "./FallbackImage.jsx";
 import Reveal from "./Reveal.jsx";
 import SectionHeading from "./SectionHeading.jsx";
@@ -47,6 +51,7 @@ export default function Founder() {
                     decoding="async"
                     width={1000}
                     height={1333}
+                    sizes="(min-width: 1024px) 34vw, 92vw"
                     className="h-full w-full object-cover object-top"
                   />
                 </Parallax>
@@ -96,6 +101,32 @@ export default function Founder() {
                 )}
               </div>
             )}
+
+            <a
+              href={siteConfig.mapsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-6 flex max-w-md items-start gap-3 rounded-2xl border border-border bg-card/70 p-4 transition-colors hover:border-gold/50"
+            >
+              <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-brand text-gold">
+                <MapPin className="h-4 w-4" aria-hidden="true" />
+              </span>
+              <span className="min-w-0">
+                <span className="block text-[10px] font-bold uppercase tracking-[0.18em] text-slate/80">
+                  Kitchen &amp; office
+                </span>
+                <span className="mt-1 block text-sm font-semibold leading-relaxed text-brand">
+                  {addressLines.map((line) => (
+                    <span key={line} className="block">
+                      {line}
+                    </span>
+                  ))}
+                </span>
+                <span className="mt-1 inline-block text-xs font-semibold text-gold">
+                  Get directions
+                </span>
+              </span>
+            </a>
 
             <a
               href={telPrimary}

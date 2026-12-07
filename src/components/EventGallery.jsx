@@ -52,6 +52,7 @@ export default function EventGallery() {
                         decoding="async"
                         width={1200}
                         height={900}
+                        sizes="(min-width: 768px) 30vw, 46vw"
                         className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.05]"
                       />
                     </Parallax>

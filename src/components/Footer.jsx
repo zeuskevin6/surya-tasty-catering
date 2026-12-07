@@ -1,5 +1,10 @@
-import { Mail, MessageCircle, Phone } from "lucide-react";
-import { mailtoEmail, siteConfig, telPrimary } from "../config/siteConfig.js";
+import { Mail, MapPin, MessageCircle, Phone } from "lucide-react";
+import {
+  addressLines,
+  mailtoEmail,
+  siteConfig,
+  telPrimary,
+} from "../config/siteConfig.js";
 import { whatsappLink } from "../lib/whatsapp.js";
 import OrnamentDivider from "./OrnamentDivider.jsx";
 
@@ -19,7 +24,7 @@ export default function Footer() {
         className="hairline-gold absolute inset-x-0 top-0 h-px"
         aria-hidden="true"
       />
-      <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6">
+      <div className="mx-auto max-w-7xl px-4 py-14 pb-[calc(5rem+env(safe-area-inset-bottom))] sm:px-6 lg:pb-14">
         <OrnamentDivider tone="dark" className="mb-12" />
 
         <div className="grid gap-10 md:grid-cols-[1.6fr_1fr_1fr]">
@@ -42,12 +47,12 @@ export default function Footer() {
             <h2 className="text-[11px] font-bold uppercase tracking-[0.2em] text-gold">
               Explore
             </h2>
-            <ul className="mt-4 space-y-2.5">
+            <ul className="mt-3 space-y-1">
               {FOOTER_LINKS.map((link) => (
                 <li key={link.href}>
                   <a
                     href={link.href}
-                    className="text-sm font-medium text-ivory/70 transition-colors hover:text-gold-soft"
+                    className="inline-block py-3 text-sm font-medium text-ivory/70 transition-colors hover:text-gold-soft"
                   >
                     {link.label}
                   </a>
@@ -64,7 +69,7 @@ export default function Footer() {
               <li>
                 <a
                   href={telPrimary}
-                  className="inline-flex items-center gap-2 text-ivory/70 transition-colors hover:text-gold-soft"
+                  className="inline-flex min-h-11 items-center gap-2 py-2 text-ivory/70 transition-colors hover:text-gold-soft"
                 >
                   <Phone className="h-4 w-4 text-gold/80" />
                   {siteConfig.primaryPhone}
@@ -75,7 +80,7 @@ export default function Footer() {
                   href={whatsappLink()}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 text-ivory/70 transition-colors hover:text-gold-soft"
+                  className="inline-flex min-h-11 items-center gap-2 py-2 text-ivory/70 transition-colors hover:text-gold-soft"
                 >
                   <MessageCircle className="h-4 w-4 text-gold/80" />
                   WhatsApp
@@ -84,10 +89,27 @@ export default function Footer() {
               <li>
                 <a
                   href={mailtoEmail}
-                  className="inline-flex items-center gap-2 break-words text-ivory/70 transition-colors hover:text-gold-soft"
+                  className="inline-flex min-h-11 items-start gap-2 break-all py-2 text-ivory/70 transition-colors hover:text-gold-soft"
                 >
-                  <Mail className="h-4 w-4 shrink-0 text-gold/80" />
+                  <Mail className="mt-0.5 h-4 w-4 shrink-0 text-gold/80" />
                   {siteConfig.email}
+                </a>
+              </li>
+              <li>
+                <a
+                  href={siteConfig.mapsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-11 items-start gap-2 py-2 text-ivory/70 transition-colors hover:text-gold-soft"
+                >
+                  <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-gold/80" />
+                  <span>
+                    {addressLines.map((line) => (
+                      <span key={line} className="block">
+                        {line}
+                      </span>
+                    ))}
+                  </span>
                 </a>
               </li>
             </ul>
@@ -99,7 +121,7 @@ export default function Footer() {
             © {new Date().getFullYear()} {siteConfig.brandName} (
             {siteConfig.shortBrand}). All rights reserved.
           </p>
-          <a href="#home" className="font-semibold text-ivory/60 hover:text-gold-soft">
+          <a href="#home" className="inline-flex min-h-11 items-center py-2 font-semibold text-ivory/60 hover:text-gold-soft">
             Back to top
           </a>
         </div>

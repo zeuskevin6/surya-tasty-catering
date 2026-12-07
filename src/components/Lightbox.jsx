@@ -66,6 +66,7 @@ export default function Lightbox({ photos, index, onClose, setIndex }) {
           src={photos[index]}
           alt={`Event photo ${index + 1}`}
           label={`Event ${index + 1}`}
+          sizes="(min-width: 768px) 70vw, 100vw"
           className="max-h-[80vh] w-auto max-w-full rounded-2xl object-contain"
         />
       </motion.div>

@@ -1,9 +1,9 @@
-import { MessageCircle, Mail, Phone, UtensilsCrossed } from "lucide-react";
+import { Mail, MapPin, MessageCircle, Phone, UtensilsCrossed } from "lucide-react";
 import {
+  addressLines,
   mailtoEmail,
   siteConfig,
   telPrimary,
-  telSecondary,
 } from "../config/siteConfig.js";
 import { whatsappLink } from "../lib/whatsapp.js";
 import Reveal from "./Reveal.jsx";
@@ -12,15 +12,9 @@ import SectionHeading from "./SectionHeading.jsx";
 const CONTACT_CARDS = [
   {
     icon: Phone,
-    label: "Primary Phone",
+    label: "Call us",
     value: siteConfig.primaryPhone,
     href: telPrimary,
-  },
-  {
-    icon: Phone,
-    label: "Secondary Phone",
-    value: siteConfig.secondaryPhone,
-    href: telSecondary,
   },
   {
     icon: MessageCircle,
@@ -32,9 +26,17 @@ const CONTACT_CARDS = [
   {
     icon: Mail,
     label: "Email",
-    wrap: true,
-    value: siteConfig.email,
+    // Zero-width space after "@" gives the browser a natural break point in
+    // narrow cards instead of splitting the domain mid-word.
+    value: siteConfig.email.replace("@", "@\u200B"),
     href: mailtoEmail,
+  },
+  {
+    icon: MapPin,
+    label: "Kitchen & office",
+    value: addressLines.join(", "),
+    href: siteConfig.mapsUrl,
+    external: true,
   },
 ];
 
@@ -48,7 +50,7 @@ export default function Contact() {
       <div className="grain absolute inset-0" aria-hidden="true" />
       <div className="absolute inset-0 bg-[radial-gradient(80%_60%_at_50%_120%,rgba(216,180,92,0.12),transparent_70%)]" />
 
-      <div className="relative mx-auto max-w-7xl px-4 py-20 sm:px-6 sm:py-28">
+      <div className="relative mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-28">
         <Reveal>
           <SectionHeading
             align="center"
@@ -59,7 +61,7 @@ export default function Contact() {
           />
         </Reveal>
 
-        <div className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-[1fr_1fr_1fr_1.15fr]">
+        <div className="mt-10 grid gap-3 sm:mt-14 sm:grid-cols-2 sm:gap-4 lg:grid-cols-4">
           {CONTACT_CARDS.map((card, i) => {
             const Icon = card.icon;
             return (
@@ -68,22 +70,25 @@ export default function Contact() {
                   href={card.href}
                   target={card.external ? "_blank" : undefined}
                   rel={card.external ? "noopener noreferrer" : undefined}
-                  className="flex h-full items-center gap-4 rounded-2xl border border-gold/15 bg-white/5 p-6 backdrop-blur transition duration-300 hover:-translate-y-0.5 hover:border-gold/45 hover:bg-white/10"
+                  className="flex h-full items-start gap-4 rounded-2xl border border-gold/15 bg-white/5 p-4 backdrop-blur transition duration-300 hover:-translate-y-0.5 hover:border-gold/45 hover:bg-white/10 sm:items-center sm:p-6"
                 >
-                  <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-gold text-brand-dark">
-                    <Icon className="h-5 w-5" />
+                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-gold text-brand-dark sm:h-12 sm:w-12">
+                    <Icon className="h-[18px] w-[18px] sm:h-5 sm:w-5" aria-hidden="true" />
                   </span>
                   <span className="min-w-0">
-                    <span className="block text-[11px] font-semibold uppercase tracking-[0.14em] text-gold-soft/80">
+                    <span className="block text-[10px] font-semibold uppercase tracking-[0.16em] text-gold-soft/80 sm:text-[11px]">
                       {card.label}
                     </span>
                     <span
-                      className={`mt-1 block text-[13px] font-bold leading-snug text-ivory ${
-                        card.wrap ? "break-all" : "break-words sm:text-sm"
-                      }`}
+                      className="mt-1 block break-words text-[13px] font-bold leading-snug text-ivory sm:text-sm"
                     >
                       {card.value}
                     </span>
+                    {card.href === siteConfig.mapsUrl && (
+                      <span className="mt-1 inline-flex items-center gap-1 text-[11px] font-semibold text-gold-soft">
+                        Get directions
+                      </span>
+                    )}
                   </span>
                 </a>
               </Reveal>
@@ -92,12 +97,12 @@ export default function Contact() {
         </div>
 
         <Reveal delay={0.1}>
-          <div className="mt-12 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center">
+          <div className="mt-8 flex flex-col items-stretch justify-center gap-3 sm:mt-12 sm:flex-row sm:items-center">
             <a
               href="#menu"
               className="btn-gold inline-flex h-12 items-center justify-center gap-2 rounded-full px-8 text-sm font-bold"
             >
-              <UtensilsCrossed className="h-4 w-4" />
+              <UtensilsCrossed className="h-4 w-4" aria-hidden="true" />
               Build Your Event Menu
             </a>
             <a
@@ -106,7 +111,7 @@ export default function Contact() {
               rel="noopener noreferrer"
               className="btn-ghost inline-flex h-12 items-center justify-center gap-2 rounded-full px-8 text-sm font-bold"
             >
-              <MessageCircle className="h-4 w-4" />
+              <MessageCircle className="h-4 w-4" aria-hidden="true" />
               Message Us on WhatsApp
             </a>
           </div>
