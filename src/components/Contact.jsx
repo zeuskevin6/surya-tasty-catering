@@ -19,7 +19,7 @@ const CONTACT_CARDS = [
   {
     icon: MessageCircle,
     label: "WhatsApp",
-    value: siteConfig.primaryPhone,
+    value: siteConfig.whatsappDisplay,
     href: whatsappLink(),
     external: true,
   },

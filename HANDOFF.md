@@ -50,7 +50,8 @@
 ## Owner details (confirmed)
 - Founder: **C.K. Buvaneshraj** · Kitchen & office: 25A, Kavetti Naidu Layout,
   1st Street, Udayampalayam Main Road, Sowripalayam, Coimbatore 641 028.
-- Phone / WhatsApp / email: +91 81225 75551 · puvanesrajpuvanesvar@gmail.com.
+- Calls: **+91 81225 75551** · WhatsApp: **+91 99949 77825** (pre-filled message).
+  Email: puvanesrajpuvanesvar@gmail.com.
 - `yearsOfExperience` is still unset; the Founder section hides that badge until
   the owner supplies a number.
 - Photos are the owner's real files in `public/assets/` — do not remove them.
@@ -62,11 +63,12 @@
 - Keep all 365 dishes verbatim; no truncation.
 - No fake reviews / ratings / addresses / awards / prices.
 - Founder + event photos are the owner's real files in `public/assets/`; replace by name.
-- WhatsApp `918122575551`; every WhatsApp link pre-fills the message.
+- WhatsApp `919994977825`; every WhatsApp link pre-fills the message.
+- Calls use `phoneNumber` (`918122575551`); never point `tel:` at the WhatsApp line.
 
 ## Verify before finishing
 1. `npm run build` passes.
-2. Every WhatsApp link opens `wa.me/918122575551?text=<message>`.
+2. Every WhatsApp link opens `wa.me/919994977825?text=<message>`.
 3. 375px and 320px: no horizontal scroll, clean tap targets, nothing overlapping.
 4. Loader appears once, site renders after it.
 5. 3D canvas renders on desktop and is absent under `prefers-reduced-motion`.

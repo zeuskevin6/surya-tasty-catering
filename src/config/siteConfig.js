@@ -12,9 +12,11 @@ export const siteConfig = {
   founderTitle: "Founder & Owner, Surya Tasty Catering",
   serviceRegion: "Coimbatore",
   yearsOfExperience: "[X]+ Years",
+  // Calls go to the kitchen line; WhatsApp enquiries go to the owner line.
+  phoneNumber: "918122575551",
   primaryPhone: "+91 81225 75551",
-  secondaryPhone: "",
-  whatsappNumber: "918122575551",
+  whatsappNumber: "919994977825",
+  whatsappDisplay: "+91 99949 77825",
   whatsappMessage:
     "Hi Surya Tasty Catering! I'm planning an event and would love to discuss your catering menu. Could you please share more details?",
   email: "puvanesrajpuvanesvar@gmail.com",
@@ -50,6 +52,6 @@ export const addressLines = [
   `${siteConfig.address.city} ${siteConfig.address.postalCode}`,
 ];
 
-export const telPrimary = `tel:+${siteConfig.whatsappNumber}`;
+export const telPrimary = `tel:+${siteConfig.phoneNumber}`;
 export const whatsappBase = `https://wa.me/${siteConfig.whatsappNumber}`;
 export const mailtoEmail = `mailto:${siteConfig.email}`;

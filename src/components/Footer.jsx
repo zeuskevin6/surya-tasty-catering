@@ -83,7 +83,7 @@ export default function Footer() {
                   className="inline-flex min-h-11 items-center gap-2 py-2 text-ivory/70 transition-colors hover:text-gold-soft"
                 >
                   <MessageCircle className="h-4 w-4 text-gold/80" />
-                  WhatsApp
+                  {siteConfig.whatsappDisplay}
                 </a>
               </li>
               <li>

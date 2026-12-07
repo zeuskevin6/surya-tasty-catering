@@ -158,6 +158,48 @@ a {
   animation: wa-pulse 2.6s ease-out infinite;
 }
 
+/* Glowing WhatsApp launcher: breathing halo + pulsing outer shadow. */
+@keyframes wa-glow {
+  0%,
+  100% {
+    box-shadow:
+      0 0 0 0 rgba(37, 211, 102, 0.5),
+      0 12px 30px -10px rgba(37, 211, 102, 0.7);
+  }
+  50% {
+    box-shadow:
+      0 0 0 10px rgba(37, 211, 102, 0),
+      0 18px 46px -8px rgba(37, 211, 102, 0.95);
+  }
+}
+
+@keyframes wa-halo {
+  0%,
+  100% {
+    opacity: 0.4;
+    transform: scale(1.04);
+  }
+  50% {
+    opacity: 0.75;
+    transform: scale(1.24);
+  }
+}
+
+.wa-float {
+  animation: wa-glow 2.8s ease-in-out infinite;
+}
+
+.wa-halo {
+  pointer-events: none;
+  background: radial-gradient(
+    circle,
+    rgba(37, 211, 102, 0.9) 0%,
+    rgba(37, 211, 102, 0) 70%
+  );
+  filter: blur(10px);
+  animation: wa-halo 2.8s ease-in-out infinite;
+}
+
 /* Image wrapper: <picture> must not create a layout box of its own. */
 .img-frame {
   display: contents;
@@ -299,7 +341,9 @@ a {
   .hero-kenburns {
     animation: none;
   }
-  .wa-pulse {
+  .wa-pulse,
+  .wa-float,
+  .wa-halo {
     animation: none;
   }
   .text-shimmer {
