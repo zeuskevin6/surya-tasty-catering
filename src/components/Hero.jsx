@@ -159,7 +159,7 @@ export default function Hero() {
 
           <motion.ul
             variants={item}
-            className="mt-8 flex flex-wrap items-center justify-center gap-x-2 gap-y-1.5 text-[10px] font-semibold uppercase tracking-[0.1em] text-ivory/65 sm:mt-10 sm:gap-x-5 sm:text-xs sm:tracking-[0.16em]"
+            className="mt-8 hidden flex-wrap items-center justify-center min-[360px]:flex gap-x-2 gap-y-1.5 text-[10px] font-semibold uppercase tracking-[0.1em] text-ivory/65 sm:mt-10 sm:gap-x-5 sm:text-xs sm:tracking-[0.16em]"
           >
             {VALUE_POINTS.map((point, i) => (
               <li key={point} className="flex items-center gap-2 sm:gap-5">

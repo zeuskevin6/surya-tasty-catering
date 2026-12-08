@@ -1,42 +1,19 @@
-import { useEffect, useState } from "react";
 import { whatsappLink } from "../lib/whatsapp.js";
 
 const whatsappHref = whatsappLink();
 
 /**
- * Glowing WhatsApp launcher. Always on for desktop; on phones it slides in
- * once the hero is behind you and parks 16px above the action dock.
+ * Glowing WhatsApp launcher, visible on every screen and scroll position.
+ * On phones it parks 16px above the Call / WhatsApp / Menu dock.
  */
 export default function FloatingWhatsApp() {
-  const [hiddenOnHero, setHiddenOnHero] = useState(false);
-
-  useEffect(() => {
-    const update = () => {
-      const mobile = window.matchMedia("(max-width: 1023px)").matches;
-      setHiddenOnHero(mobile && window.scrollY < window.innerHeight * 0.6);
-    };
-    update();
-    window.addEventListener("scroll", update, { passive: true });
-    window.addEventListener("resize", update);
-    return () => {
-      window.removeEventListener("scroll", update);
-      window.removeEventListener("resize", update);
-    };
-  }, []);
-
   return (
     <a
       href={whatsappHref}
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Chat with us on WhatsApp — opens a pre-written message"
-      aria-hidden={hiddenOnHero || undefined}
-      tabIndex={hiddenOnHero ? -1 : undefined}
-      className={`wa-float group fixed right-4 z-50 flex h-16 items-center justify-center gap-2.5 rounded-full bg-[#25D366] px-4 text-white transition-all duration-300 hover:scale-105 hover:bg-[#1ebe5d] active:scale-95 sm:px-5 lg:right-6 lg:bottom-6 lg:h-14 lg:px-5 bottom-[calc(4.6rem+env(safe-area-inset-bottom))] ${
-        hiddenOnHero
-          ? "pointer-events-none translate-y-4 opacity-0"
-          : "opacity-100"
-      }`}
+      className="wa-float group fixed right-4 bottom-[calc(4.6rem+env(safe-area-inset-bottom))] z-50 flex h-16 items-center justify-center gap-2.5 rounded-full bg-[#25D366] px-4 text-white transition-transform duration-300 hover:scale-105 hover:bg-[#1ebe5d] active:scale-95 sm:px-5 lg:right-6 lg:bottom-6 lg:h-14 lg:px-5"
     >
       {/* Soft halo that breathes behind the button. */}
       <span className="wa-halo absolute inset-0 rounded-full" aria-hidden="true" />
