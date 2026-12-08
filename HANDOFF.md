@@ -4,11 +4,19 @@
 
 ## Where things are
 - GitHub: https://github.com/zeuskevin6/surya-tasty-catering (branch `main`)
-- **Live: https://zeuskevin6.github.io/surya-tasty-catering/** — deployed automatically
-  by `.github/workflows/deploy.yml` on every push to `main` (GitHub Pages, Actions).
-  First-time setup only: repo Settings → Pages → Source = "GitHub Actions".
+- **Live: the owner's Netlify site** (the real production host). `netlify.toml`
+  pins the build (`npm run build` → `dist`). If Netlify is linked to this repo,
+  each push to `main` rebuilds it; otherwise build and drop `dist/` (or a zip of
+  its contents) into Netlify's deploys page.
+- GitHub Pages mirror (kept as a backup): https://zeuskevin6.github.io/surya-tasty-catering/
+  built by `.github/workflows/deploy.yml`. Enable only via Settings → Pages →
+  Source = "GitHub Actions".
+- Canonical/OG/JSON-LD/robots/sitemap URLs resolve at build time from `URL`
+  (Netlify sets it), then `DEPLOY_PRIME_URL`, then `SITE_URL`, falling back to the
+  Pages URL — see the `withSiteUrl` plugin in `vite.config.js`. No hard-coded host.
 - Stack: Vite + React (JSX) + Tailwind CSS v4 + framer-motion + three / @react-three/fiber + lucide-react
 - Run: `npm run dev` · Build: `npm run build` · Preview: `npm run preview`
+- Deploy: push to `main` (Netlify Git link) or upload `dist/` in Netlify → Deploys
 
 ## Already built (do NOT rebuild from scratch)
 - Single-page marketing site for a South Indian wedding/event caterer.
